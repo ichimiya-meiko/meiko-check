@@ -9,13 +9,13 @@
   <meta http-equiv="Expires" content="-1"/>
   <meta name="robots" content="noarchive"/>
   <!-- v23: アプリバージョン情報（B対策） -->
-  <meta name="app-version" content="v158"/>
+  <meta name="app-version" content="v159"/>
   <meta name="app-build-date" content="2026-12-08"/>
   <!-- v24: 教室ロゴfavicon（オレンジ背景に白「明」） -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiNlYTU4MGMiLz48dGV4dCB4PSIzMiIgeT0iNDgiIGZvbnQtZmFtaWx5PSJIaXJhZ2lubyBLYWt1IEdvdGhpYyBQcm9OLCBZdSBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmI48L3RleHQ+PC9zdmc+"/>
   <!-- iOS Safari用（ホーム画面に追加されたとき用） -->
   <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiNlYTU4MGMiLz48dGV4dCB4PSIzMiIgeT0iNDgiIGZvbnQtZmFtaWx5PSJIaXJhZ2lubyBLYWt1IEdvdGhpYyBQcm9OLCBZdSBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmI48L3RleHQ+PC9zdmc+"/>
-  <title>明光義塾 チェックアプリ v158</title>
+  <title>明光義塾 チェックアプリ v159</title>
   <!-- v95: CDNバージョンを完全固定（react@18→18.3.1）。「最新版を勝手に取得」して破壊的変更で壊れる事故を根絶 -->
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
@@ -56,7 +56,8 @@
       // v155 冬期カルテの単元ごとに「かけるコマ数＋ひとこと（理解度重視・演習重視など／自由入力も可）」を教室長が指示できるようにした（登録コマ数を増やすと講師が残り単元数でペースを測ってしまうため、コマ数を増やさずに1単元へかける時間と重点を伝えられる形にした）。指示は講師画面のカルテと個人レポートに出るだけで、必要コマ数・標準枠・コマ外の判定・やる順・理解度の計算はいっさい変えていない。保存先は winterNote__item__生徒名（winterAdjとは別キーなのでカルテの設定に影響しない）。
       // v156 冬期の個別カリキュラムに「理科2年」を追加し、県模試の個人票がまだ無い生徒でも冬期タブが出るようにした（個別カリキュラムが付いていればタブを表示し、カルテが組めない生徒には空の教科の箱を出さない）。中2の理科はもくじどおり全11項目。
       // v157 冬期の個別カリキュラムで中2の数学を選べるようにした。数学はカルテと同じ講習テキストマスターβを使い、行IDもカルテと同じ形にしたので、あとで県模試の個人票が入ってカルテが出るようになっても◯△✗がそのまま引き継がれる（カルテがある教科は個別カリキュラムより優先し、二重に数えない）。
-      const APP_VERSION = "v158-20261215";  // v158 冬期の対象教科を「通常授業の受講登録」から決めるようにした。県模試の個人票が無くても冬期カルテを組む（理解度が「−」になるだけで並び・コマ枠・やる順は従来どおり）。外部生が入るたびに冬期へ出てこない問題と、教室長画面で並び替え・外す・コマ数・指示が使えない問題をまとめて解消。教室長画面に「冬期で実施する教科」のオン・オフを追加（既定は受講登録、◯△✗がある教科は自動で残す）。
+      // v158 冬期の対象教科を「通常授業の受講登録」から決めるようにした。県模試の個人票が無くても冬期カルテを組む（理解度が「−」になるだけで並び・コマ枠・やる順は従来どおり）。外部生が入るたびに冬期へ出てこない問題と、教室長画面で並び替え・外す・コマ数・指示が使えない問題をまとめて解消。教室長画面に「冬期で実施する教科」のオン・オフを追加（既定は受講登録、◯△✗がある教科は自動で残す）。
+      const APP_VERSION = "v159-20261215";  // v159 第4回（12月）の県模試データを取り込んだのに合わせ、「模試の単元別正答率」の回の並びを実施順にした（文字列順で 10月→12月→4月→8月 になっていた）。
       // v63b: 表示用バージョンは APP_VERSION ("vXX-YYYYMMDD?") から自動導出（手動更新漏れによる表示ズレを根絶）
       const APP_DISPLAY_VERSION = (APP_VERSION.match(/^(v\d+)/)||[,'?'])[1];  // 例: "v63"
       const APP_BUILD_DATE = (function(){
@@ -10471,7 +10472,12 @@ function App(){
                 // 模試：実施年月 → 教科 でまとめる
                 const byDate={};
                 exam.forEach(e=>{ const d=e.d||'—'; const s=e.s||'—'; ((byDate[d]=byDate[d]||{})[s]=(byDate[d][s]||[])).push(e); });
-                const dates=Object.keys(byDate).sort();
+                // v159: 「2026年10月／2026年12月／2026年4月／2026年8月」の順に並んでいた（文字列順のため）。
+                //   年と月の数字で並べ替えて、実施した順に出す。
+                const dates=Object.keys(byDate).sort((a,b)=>{
+                  const q=s=>{const m=/(\d+)年(\d+)月/.exec(s);return m?(+m[1])*100+(+m[2]):9999999;}; // 日付が読めない行は最後
+                  return q(a)-q(b);
+                });
                 return(
                   <div>
                     <div style={{background:'#e0f2fe',border:'1px solid #7dd3fc',borderRadius:'8px',padding:'10px 14px',marginBottom:'12px'}}>
