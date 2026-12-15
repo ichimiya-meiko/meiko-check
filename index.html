@@ -9,13 +9,13 @@
   <meta http-equiv="Expires" content="-1"/>
   <meta name="robots" content="noarchive"/>
   <!-- v23: アプリバージョン情報（B対策） -->
-  <meta name="app-version" content="v159"/>
+  <meta name="app-version" content="v160"/>
   <meta name="app-build-date" content="2026-12-08"/>
   <!-- v24: 教室ロゴfavicon（オレンジ背景に白「明」） -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiNlYTU4MGMiLz48dGV4dCB4PSIzMiIgeT0iNDgiIGZvbnQtZmFtaWx5PSJIaXJhZ2lubyBLYWt1IEdvdGhpYyBQcm9OLCBZdSBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmI48L3RleHQ+PC9zdmc+"/>
   <!-- iOS Safari用（ホーム画面に追加されたとき用） -->
   <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiNlYTU4MGMiLz48dGV4dCB4PSIzMiIgeT0iNDgiIGZvbnQtZmFtaWx5PSJIaXJhZ2lubyBLYWt1IEdvdGhpYyBQcm9OLCBZdSBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmI48L3RleHQ+PC9zdmc+"/>
-  <title>明光義塾 チェックアプリ v159</title>
+  <title>明光義塾 チェックアプリ v160</title>
   <!-- v95: CDNバージョンを完全固定（react@18→18.3.1）。「最新版を勝手に取得」して破壊的変更で壊れる事故を根絶 -->
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
@@ -57,7 +57,8 @@
       // v156 冬期の個別カリキュラムに「理科2年」を追加し、県模試の個人票がまだ無い生徒でも冬期タブが出るようにした（個別カリキュラムが付いていればタブを表示し、カルテが組めない生徒には空の教科の箱を出さない）。中2の理科はもくじどおり全11項目。
       // v157 冬期の個別カリキュラムで中2の数学を選べるようにした。数学はカルテと同じ講習テキストマスターβを使い、行IDもカルテと同じ形にしたので、あとで県模試の個人票が入ってカルテが出るようになっても◯△✗がそのまま引き継がれる（カルテがある教科は個別カリキュラムより優先し、二重に数えない）。
       // v158 冬期の対象教科を「通常授業の受講登録」から決めるようにした。県模試の個人票が無くても冬期カルテを組む（理解度が「−」になるだけで並び・コマ枠・やる順は従来どおり）。外部生が入るたびに冬期へ出てこない問題と、教室長画面で並び替え・外す・コマ数・指示が使えない問題をまとめて解消。教室長画面に「冬期で実施する教科」のオン・オフを追加（既定は受講登録、◯△✗がある教科は自動で残す）。
-      const APP_VERSION = "v159-20261215";  // v159 第4回（12月）の県模試データを取り込んだのに合わせ、「模試の単元別正答率」の回の並びを実施順にした（文字列順で 10月→12月→4月→8月 になっていた）。
+      // v159 第4回（12月）の県模試データを取り込んだのに合わせ、「模試の単元別正答率」の回の並びを実施順にした（文字列順で 10月→12月→4月→8月 になっていた）。
+      const APP_VERSION = "v160-20261215";  // v160 第4回（12月）の県模試を理解度（A〜E）の判定に入れた。12月から変わった出題形式名の対応表（理科4形式・社会の歴史と公民・英語の小問集合と対話文・数学の関数）を追加し、カルテに12月模試の列を出す。冬期講習の途中で表が動かないよう、単元の選定（弱点70%未満）と並び順（正答率の低い順）は4月〜10月のままにしてある。
       // v63b: 表示用バージョンは APP_VERSION ("vXX-YYYYMMDD?") から自動導出（手動更新漏れによる表示ズレを根絶）
       const APP_DISPLAY_VERSION = (APP_VERSION.match(/^(v\d+)/)||[,'?'])[1];  // 例: "v63"
       const APP_BUILD_DATE = (function(){
@@ -1339,6 +1340,7 @@ return {GRADES,MATH,ENG};
 })();
 const WK={
   D4:'2026年4月', D8:'2026年8月', D10:'2026年10月', // v141: 中3は第3回（10月）まで
+  D12:'2026年12月', // v160: 第4回（12月）。理解度（A〜E）の判定にだけ使い、単元の選定・並び順には使わない
   clean:s=>String(s==null?'':s).trim(),
   isNA(s){const t=WK.clean(s);return !t||t==='—'||t==='-'||t==='－';},
   GIDX(s){const m=/^(小|中|高)\s*([1-6])/.exec(WK.clean(s));if(!m)return -1;return (m[1]==='小'?0:m[1]==='中'?6:9)+(+m[2]-1);},
@@ -1711,6 +1713,55 @@ const WK={
       return e?[e]:[];
     };
   },
+  // ── v160: 第4回（12月）の出題形式を、winterMaster の出題形式名（＝4月・8月の名前）に対応させる ──
+  //   12月から 理科は4形式すべて、社会は歴史・公民、英語は「語形変化＋単語→小問集合」「対話文1・2→対話文」、
+  //   数学は「関数→放物線と直線」と名前が変わっている。ここは「winterMaster の形式名 → 12月の単元名」。
+  //   対応表に無い形式は従来どおり findForm であいまい一致する（2026-12-15 実データで誤マッチ0件を確認）。
+  //   12月にしか出ていない「データの活用」「英作文」、理科の選択問題3つ（自転と太陽の日周運動／
+  //   原子，イオンと電解質／慣性，等速直線運動）は対応するテキスト単元が無いため使わない。
+  DEC_FORM:{
+    '中3|理科':{
+      '花のつくり':['脊椎動物・光合成'],
+      '神経系':['脊椎動物・光合成'],
+      '地震':['火山・前線のでき方'],
+      '日本の天気':['火山・前線のでき方'],
+      '蒸留':['状態変化・化学変化'],
+      'いろいろな化学変化':['状態変化・化学変化'],
+      '光の性質':['光の屈折・電力と熱量'],
+      '電圧と電流':['光の屈折・電力と熱量'],
+      '遺伝':['生物の生殖'],                       // 単元表の「10月:遺伝」を12月でもひけるようにする
+    },
+    '中3|社会':{
+      '歴史（古代～中世）':['歴史Ⅰ(開国以前)'],
+      '歴史（中世～近世）':['歴史Ⅰ(開国以前)'],
+      '歴史（近代～現代）':['歴史Ⅱ(開国以後)'],
+      '公民（現代社会）':['公民Ⅰ(現代社会と日本国憲法)','公民Ⅱ(現代の民主政治)'], // 単元表の「10月:公民（現代社会）」用
+    },
+    '中3|英語':{
+      '語形変化':['小問集合'],
+      '単語':['小問集合'],
+      '対話文1':['対話文'],
+      '対話文2':['対話文'],
+    },
+    '中3|数学':{
+      '関数':['放物線と直線'],
+    },
+  },
+  // v160: 12月の行を出題形式名でひく。octFinder と同じ作り。
+  decFinder(grade,subj,dec){
+    const al=WK.DEC_FORM[`${grade}|${subj}`]||null;
+    return form=>{
+      if(al&&al[form]){const h=al[form].map(n=>dec.find(e=>e.u===n)).filter(Boolean);if(h.length)return h;}
+      const e=WK.findForm(dec,form);
+      return e?[e]:[];
+    };
+  },
+  // v160: 単元表の「10月:〇〇」参照を12月でもひく（対応表にある名前だけ。あいまい一致はしない）。
+  decOnly(grade,subj,dec,name){
+    const al=WK.DEC_FORM[`${grade}|${subj}`]||null;
+    if(!al||!al[name]) return [];
+    return al[name].map(n=>dec.find(e=>e.u===n)).filter(Boolean);
+  },
   // v124: 冬期テキストの単元表（中1・中2の数学・英語＝講習テキストマスターβ、v125: 理科＝理科マスター1/2）。行はこの順で固定。
   //   [単元名, 対応する模試単元（マスタのテーマに含まれる文字列）...]。対応が無い単元は理解度「−」（模試で測れない）。
   //   v125: 参照が「形式:〇〇」のときは模試の出題形式名で直接ひく（マスタに行が無い4月の中1内容など。理解度のみで戻り先A/Bは無し）。
@@ -1959,18 +2010,32 @@ const WK={
   // v141: 第3回（10月）を追加。回数が増えても従来どおり「配点で重みづけした加重平均」。
   //   ばらつき（′）は、ある回どうしの差が20ポイント以上あるかで判定する。
   //   10月のデータが無い学年（中1・中2）は e10 が無いだけで、v140までとまったく同じ結果になる。
-  score(e4,e8,e10){
+  // v160: 第4回（12月）は「理解度の表示」にだけ入れる。
+  //   comb / level は4月・8月・10月のままにしてある。この2つは単元の選定（弱点＝70%未満）と
+  //   並び順（正答率の低い順）に使っているため、ここに12月を入れると冬期講習の途中で表が動いてしまう。
+  //   画面に出す理解度は comb12 / level12 のほう（12月を含む加重平均）を使う。
+  score(e4,e8,e10,e12){
     const p4=e4&&e4.p!=null?e4.p:null, p8=e8&&e8.p!=null?e8.p:null, p10=e10&&e10.p!=null?e10.p:null;
+    const p12=e12&&e12.p!=null?e12.p:null;
     const got=[];
     if(p4!=null)got.push({p:p4,w:+e4.max||1,lbl:'4月'});
     if(p8!=null)got.push({p:p8,w:+e8.max||1,lbl:'8月'});
     if(p10!=null)got.push({p:p10,w:+e10.max||1,lbl:'10月'});
+    const avg=a=>{let W=0,S=0;a.forEach(g=>{W+=g.w;S+=g.p*g.w;});return W>0?Math.round(S/W):null;};
+    const spread=a=>{const ps=a.map(g=>g.p);return a.length>1&&(Math.max(...ps)-Math.min(...ps))>=20;};
     let comb=null,only='';
-    if(got.length>1){let W=0,S=0;got.forEach(g=>{W+=g.w;S+=g.p*g.w;});comb=Math.round(S/W);}
+    if(got.length>1){comb=avg(got);}
     else if(got.length===1){comb=got[0].p;only=`${got[0].lbl}のみ`;}
-    const ps=got.map(g=>g.p);
-    const dash=got.length>1&&(Math.max(...ps)-Math.min(...ps))>=20;
-    return {p4,p8,p10,comb,only,dash,level:WK.levelOf(comb)};
+    const dash=spread(got);
+    // ここから下が表示用（12月こみ）
+    const got12=got.slice();
+    if(p12!=null)got12.push({p:p12,w:+e12.max||1,lbl:'12月'});
+    let comb12=null,only12='';
+    if(got12.length>1){comb12=avg(got12);}
+    else if(got12.length===1){comb12=got12[0].p;only12=`${got12[0].lbl}のみ`;}
+    const dash12=spread(got12);
+    return {p4,p8,p10,p12,comb,only,dash,level:WK.levelOf(comb),
+            comb12,only12,dash12,level12:WK.levelOf(comb12)};
   },
   // 生徒×教科のカルテ行を構築（マスタ×模試 → 理解度・並び順・コマ判定）
   //   戻り値 rows=冬期に入れる単元（やる順）／all=テキストの全単元（テキスト順・sel=対象かどうか）
@@ -1984,6 +2049,9 @@ const WK={
     const ex=Array.isArray(exam)?exam:[];
     const apr=ex.filter(e=>e.d===WK.D4&&e.s===subj), aug=ex.filter(e=>e.d===WK.D8&&e.s===subj), oct=ex.filter(e=>e.d===WK.D10&&e.s===subj); // v141
     const octFind=WK.octFinder(grade,subj,oct); // v143: 10月の理科・社会は出題形式名が変わっているため対応表でひく
+    // v160: 12月（第4回）。理解度の表示にだけ使う（単元の選定・並び順には入れない）
+    const dec=ex.filter(e=>e.d===WK.D12&&e.s===subj);
+    const decFind=WK.decFinder(grade,subj,dec);
     const tm=WK.tmOf(grade,subj);
     const xyc=(xy==='X'||xy==='Y')?xy:WK.XY_DEFAULT; // v137
     const books=WK.tmBooks(tm,xyc);
@@ -2016,10 +2084,16 @@ const WK={
           forms.forEach(f=>octFind(f).forEach(e=>o10.push(e)));
           oforms.forEach(f=>{const e=oct.find(x=>x.u===f);if(e)o10.push(e);});
           const e10=WK.mergeEx(uniq(o10));
-          const sc=WK.score(e4,e8,e10);
+          // v160: 12月も同じひき方（「10月:〇〇」の参照は対応表にある名前だけ12月でもひく）
+          const o12=[];
+          ms.forEach(m=>decFind(m.form).forEach(e=>o12.push(e)));
+          forms.forEach(f=>decFind(f).forEach(e=>o12.push(e)));
+          oforms.forEach(f=>WK.decOnly(grade,subj,dec,f).forEach(e=>o12.push(e)));
+          const e12=WK.mergeEx(uniq(o12));
+          const sc=WK.score(e4,e8,e10,e12);
           const m=ms[0]||{stub:true,form:forms.join('・'),theme:u,area:'',A:'',B:'',check:'',power:'',note:'',koma:1};
           const roots=[WK.GIDX(m.A),WK.GIDX(m.B)].filter(x=>x>=0);
-          rows.push({id:`${subj}|${bk.tag}|${u}`,u,m,ms,e4,e8,e10,...sc,root:roots.length?Math.min(...roots):99,strand:ms.length?WK.strandIdx(subj,m.area):WK.strandOfUnit(subj,u),idx,koma:1,book:bi,bookText:bk.text,bidx,ng:skip.has(`${bk.text}|${u}`),prob:WK.senProb(grade,subj,u,bk.text)}); // v140: 全国精選2027の問題記号
+          rows.push({id:`${subj}|${bk.tag}|${u}`,u,m,ms,e4,e8,e10,e12,...sc,root:roots.length?Math.min(...roots):99,strand:ms.length?WK.strandIdx(subj,m.area):WK.strandOfUnit(subj,u),idx,koma:1,book:bi,bookText:bk.text,bidx,ng:skip.has(`${bk.text}|${u}`),prob:WK.senProb(grade,subj,u,bk.text)}); // v140: 全国精選2027の問題記号
           idx++;
         });
       });
@@ -2027,9 +2101,10 @@ const WK={
       mrows.forEach((m,idx)=>{
         if(m.koma==null||WK.isNA(m.theme))return;
         const e4=WK.findForm(apr,m.form), e8=WK.findForm(aug,m.form), e10=octFind(m.form)[0]||null; // v141 / v143
-        const sc=WK.score(e4,e8,e10);
+        const e12=decFind(m.form)[0]||null; // v160
+        const sc=WK.score(e4,e8,e10,e12);
         const roots=[WK.GIDX(m.A),WK.GIDX(m.B)].filter(x=>x>=0);
-        rows.push({id:WK.rowId(subj,m),u:null,m,ms:[m],e4,e8,e10,...sc,root:roots.length?Math.min(...roots):99,strand:WK.strandIdx(subj,m.area),idx,koma:+m.koma||0,book:0,bookText:null,bidx:idx,ng:false});
+        rows.push({id:WK.rowId(subj,m),u:null,m,ms:[m],e4,e8,e10,e12,...sc,root:roots.length?Math.min(...roots):99,strand:WK.strandIdx(subj,m.area),idx,koma:+m.koma||0,book:0,bookText:null,bidx:idx,ng:false});
       });
     }
     // ── v131: 中1・中2の数学＝4領域カット／英語＝偏差値でカリキュラムを決める ──
@@ -4284,8 +4359,9 @@ function winterStatsOf(fullName,W,P,master,adjMap,hensachiMap,tbOvByName,extraMa
       const inFrame=K.rows.filter(r=>!r.out); // 冬期で実際にやる単元（やる順に並んでいる）
       outN+=K.rows.length-inFrame.length;
       // v153: 個人レポート用に、やる順の全単元（理解度・コマ数つき）とコマ外の単元・テキスト名・必要コマ数も持たせる
-      subjects.push({subj,units:inFrame.map(r=>({key:r.id,name:r.u||(r.m&&r.m.theme)||'',level:r.level||'',koma:+r.koma||0})),
-        outs:K.rows.filter(r=>r.out).map(r=>({key:r.id,name:r.u||(r.m&&r.m.theme)||'',level:r.level||'',koma:+r.koma||0})),
+      // v160: 画面に出す理解度は12月こみの level12（単元の選定に使う r.level は4月〜10月のまま）
+      subjects.push({subj,units:inFrame.map(r=>({key:r.id,name:r.u||(r.m&&r.m.theme)||'',level:r.level12||'',koma:+r.koma||0})),
+        outs:K.rows.filter(r=>r.out).map(r=>({key:r.id,name:r.u||(r.m&&r.m.theme)||'',level:r.level12||'',koma:+r.koma||0})),
         text:K.tmText||'',need:K.need,
         topKeys:inFrame.slice(0,WINTER_TOP_N).map(r=>r.id),frame:K.frame,reg:K.regRaw});
     });
@@ -6720,7 +6796,7 @@ function DirectorSetting({jhWinter,jhWinterProg,jhWinterMaster,jhWinterAdj,jhWin
                               <React.Fragment key={r.id}>
                               <div style={{display:'grid',gridTemplateColumns:'26px 56px 1fr 40px 34px',gap:'6px',alignItems:'center',padding:'3px 0',borderBottom:'1px solid #f3f4f6',color:r.out?'#9ca3af':'#1f2937',textDecoration:r.out?'line-through':'none'}}>
                                 <span style={{fontWeight:'bold',textAlign:'center'}}>{r.out?'—':(rows.filter(x=>!x.out).indexOf(r)+1)}</span>
-                                <span>{r.level?<span style={{display:'inline-block',minWidth:'26px',padding:'1px 4px',borderRadius:'3px',fontSize:'12px',fontWeight:'bold',color:'white',background:LVBG[r.level],opacity:r.out?.45:1,textAlign:'center'}}>{r.level}{r.dash&&r.level!=='A'&&r.level!=='E'?'′':''}</span>:'−'}<span style={{fontSize:'10px',color:'#6b7280',marginLeft:'3px'}}>{r.comb!=null?r.comb+'%':''}</span></span>
+                                <span>{r.level12?<span style={{display:'inline-block',minWidth:'26px',padding:'1px 4px',borderRadius:'3px',fontSize:'12px',fontWeight:'bold',color:'white',background:LVBG[r.level12],opacity:r.out?.45:1,textAlign:'center'}}>{r.level12}{r.dash12&&r.level12!=='A'&&r.level12!=='E'?'′':''}</span>:'−'}<span style={{fontSize:'10px',color:'#6b7280',marginLeft:'3px'}}>{r.comb12!=null?r.comb12+'%':''}</span></span>
                                 <span style={{fontSize:'12px'}}>{K.tm&&<span style={{fontSize:'10px',color:'#9ca3af',marginRight:'4px'}}>{(r.bidx!=null?r.bidx:r.idx)+1}</span>}{bookTag(r)}{nameOf(r)}<span style={{fontSize:'10px',color:'#9ca3af',marginLeft:'6px'}}>{r.koma}コマ・根={KEIZU.GRADES[r.root]||'—'}{!r.auto&&<span style={{color:'#0369a1',marginLeft:'4px'}}>手動追加</span>}</span>
                                   {r.prob&&<span style={{display:'block',fontSize:'10px',lineHeight:1.6,marginTop:'1px'}}>{WK.PROB_MARKS.map(m=>{const ns=r.prob.filter(p=>p.m===m).map(p=>p.n);if(!ns.length)return null;const on=!K.probMarks||K.probMarks.includes(m);return <span key={m} style={{marginRight:'8px',color:on?'#92400e':'#d1d5db',fontWeight:on?'bold':'normal'}}>{m}{WK.numRange(ns)}</span>;})}</span>}
                                   {/* v155: 単元ごとの指示。チップを押すと下に入力欄が開く */}
@@ -10500,6 +10576,7 @@ function App(){
                       const course=WK.courseOf(adjAll); // v135: 中3の進路（公立／私立）
                       const xyMode=WK.xyOf(adjAll,jhTextbookOverridesByName[sN]); // v137: X生／Y生（テキストの順番）
                       const show10=exam.some(e=>e.d===WK.D10); // v141: 第3回（10月）の列は、データがある学年だけ出す
+                      const show12=exam.some(e=>e.d===WK.D12); // v160: 第4回（12月）の列も同じく、データがある学年だけ
                       return subjects.map(subj=>{
                         const K=WK.build(jhWinterMaster,exam,activeGrade,subj,adjAll[subj],subj==='英語'?hsEng:null,course,xyMode);
                         // v123: 行の位置はテキスト（マスタ）順で固定し、教室長が決めた順番は「やる順」の番号として出す。
@@ -10564,9 +10641,10 @@ function App(){
                               })()}
                               <div style={{overflowX:'auto'}}>
                               <table style={{width:'100%',minWidth:'860px',borderCollapse:'collapse',tableLayout:'fixed',border:'1.5px solid #374151',background:'white'}}>
-                                <colgroup>{(show10?['4%','14%','6%','8%','8%','8%','28%','24%']:['4%','15%','6%','9%','9%','31%','26%']).map((w,i)=>(<col key={i} style={{width:w}}/>))}</colgroup>
+                                {/* v160: 12月の列が増えたぶん、指導アドバイス・学習系統図を少し狭める */}
+                                <colgroup>{((show10&&show12)?['4%','13%','6%','7%','7%','7%','7%','27%','22%']:show10?['4%','14%','6%','8%','8%','8%','28%','24%']:['4%','15%','6%','9%','9%','31%','26%']).map((w,i)=>(<col key={i} style={{width:w}}/>))}</colgroup>
                                 <thead><tr style={{fontSize:'11px'}}>
-                                  {['やる順','単元名（テキスト順）','理解度',activeGrade==='中1'?'4月模試（範囲：小学校内容）':'4月模試','8月模試',...(show10?['10月模試']:[]),'指導アドバイス','学習系統図'].map((h,i)=>(
+                                  {['やる順','単元名（テキスト順）','理解度',activeGrade==='中1'?'4月模試（範囲：小学校内容）':'4月模試','8月模試',...(show10?['10月模試']:[]),...(show12?['12月模試']:[]),'指導アドバイス','学習系統図'].map((h,i)=>(
                                     <th key={i} style={{border:'1px solid #374151',borderBottom:'1.5px solid #374151',padding:'5px 3px',textAlign:'center',fontWeight:'bold',background:'#fff',borderLeft:i===2?'3px double #374151':undefined,borderRight:i===2?'3px double #374151':undefined}}>{h}</th>
                                   ))}
                                 </tr></thead>
@@ -10579,7 +10657,7 @@ function App(){
                                   const tdBase={border:'1px solid #374151',padding:'5px 6px',verticalAlign:'top',fontSize:'12px',lineHeight:1.5,color:dim?'#9ca3af':'#1f2937',background:off?'#f9fafb':dim?'#f3f2ef':'white'};
                                   const exCell=(e,p)=>(p==null||!e)?(<td style={{...tdBase,textAlign:'center'}}><span style={{fontSize:'18px'}}>−</span></td>):(<td style={{...tdBase,textAlign:'center'}}><span style={{display:'block',fontSize:'10.5px',color:'#6b7280'}}>{e.u}</span><span style={{display:'block',fontSize:'18px',fontWeight:'bold',color:dim?'#9ca3af':pCol(p)}}>{p}%</span><span style={{display:'block',fontSize:'10px',color:'#9ca3af'}}>{e.sc!=null?e.sc:'—'}／{e.max!=null?e.max:'—'}点</span></td>);
                                   const kz=WK.keizu(subj,r,gStu);
-                                  const dashMark=r.dash&&r.level!=='A'&&r.level!=='E'?'′':'';
+                                  const dashMark=r.dash12&&r.level12!=='A'&&r.level12!=='E'?'′':''; // v160
                                   return(
                                     <tr key={r.id}>
                                       <td style={{...tdBase,textAlign:'center',fontSize:'16px',fontWeight:'bold',textDecoration:r.out?'line-through':'none'}}>{r.ng?(<><span style={{display:'inline-block',minWidth:'26px',padding:'2px 4px',borderRadius:'50%',background:'#fee2e2',color:'#b91c1c'}}>—</span><span style={{display:'block',fontSize:'9px',color:'#b91c1c',fontWeight:'normal',marginTop:'2px'}}>私立は実施なし</span></>):off?(<><span style={{display:'inline-block',minWidth:'26px',padding:'2px 4px',borderRadius:'50%',background:'#f3f4f6',color:'#9ca3af'}}>—</span><span style={{display:'block',fontSize:'9px',color:'#9ca3af',fontWeight:'normal',marginTop:'2px'}}>対象外</span></>):r.out?(<><span style={{display:'inline-block',minWidth:'26px',padding:'2px 4px',borderRadius:'50%',background:'#e5e7eb',color:'#9ca3af'}}>—</span><span style={{display:'block',fontSize:'9px',color:'#9ca3af',fontWeight:'normal',marginTop:'2px'}}>コマ外</span></>):(<><span style={{display:'inline-block',minWidth:'26px',padding:'2px 4px',borderRadius:'50%',background:'#0369a1',color:'white'}}>{seqOf.get(r.id)}</span><span style={{display:'block',fontSize:'9px',color:'#9ca3af',fontWeight:'normal',marginTop:'2px'}}>番目</span></>)}
@@ -10603,9 +10681,9 @@ function App(){
                                         {rec.date&&<span style={{display:'block',fontSize:'10px',color:'#9ca3af',marginTop:'2px'}}>{rec.date} {rec.teacher||''}</span>}
                                       </td>
                                       <td style={{...tdBase,textAlign:'center',borderLeft:'3px double #374151',borderRight:'3px double #374151'}}>
-                                        {r.level?(<><span style={{display:'inline-block',minWidth:'32px',padding:'2px 5px',borderRadius:'3px',fontSize:'18px',fontWeight:'bold',color:'white',background:LVBG[r.level],opacity:dim?.45:1}}>{r.level}{dashMark}</span>{r.only&&<span style={{display:'block',fontSize:'9.5px',color:'#6b7280',marginTop:'2px'}}>{r.only}</span>}</>):(<span style={{fontSize:'18px'}}>−</span>)}
+                                        {r.level12?(<><span style={{display:'inline-block',minWidth:'32px',padding:'2px 5px',borderRadius:'3px',fontSize:'18px',fontWeight:'bold',color:'white',background:LVBG[r.level12],opacity:dim?.45:1}}>{r.level12}{dashMark}</span>{r.only12&&<span style={{display:'block',fontSize:'9.5px',color:'#6b7280',marginTop:'2px'}}>{r.only12}</span>}</>):(<span style={{fontSize:'18px'}}>−</span>)}
                                       </td>
-                                      {exCell(r.e4,r.p4)}{exCell(r.e8,r.p8)}{show10&&exCell(r.e10,r.p10)}
+                                      {exCell(r.e4,r.p4)}{exCell(r.e8,r.p8)}{show10&&exCell(r.e10,r.p10)}{show12&&exCell(r.e12,r.p12)}
                                       <td style={{...tdBase,fontSize:'11.5px',lineHeight:1.6,textAlign:'justify'}}>{WK.advice(r.m,r)}</td>
                                       <td style={{...tdBase,fontSize:'10.5px',lineHeight:1.35}}>
                                         {kz?(<div>
@@ -10635,7 +10713,8 @@ function App(){
                     {/* v156: 理解度やコマ枠の説明は、カルテがある生徒にだけ出す */}
                     {isChu(activeGrade)&&hasKarte&&(
                       <div style={{fontSize:'10.5px',color:'#4b5563',lineHeight:1.7,marginBottom:'16px',padding:'6px 10px',border:'1px solid #e5e7eb',borderRadius:'6px',background:'#fafafa'}}>
-                        <div><b>理解度について</b>　A：80%以上　B：70〜79%　C：55〜69%　D：40〜54%　E：40%未満（受けた回の正答率を配点で重みづけした加重平均。中3は4月・8月・10月の3回、中1・中2は4月・8月の2回）</div>
+                        <div><b>理解度について</b>　A：80%以上　B：70〜79%　C：55〜69%　D：40〜54%　E：40%未満（受けた回の正答率を配点で重みづけした加重平均。中3は4月・8月・10月・12月の4回、中1・中2は4月・8月の2回）</div>
+                        <div>※第4回（12月）は<b>理解度の判定にだけ</b>使っています。冬期講習の途中で表が動かないよう、どの単元を冬期に入れるか・やる順は4月〜10月のままにしてあります。</div>
                         <div><b>B′ C′ D′</b> 理解にばらつきがあります。しっかり見直しをしましょう。（回ごとの正答率の差が20ポイント以上）</div>
                         <div>※未習単元は理解度の判定に加えていません。　行の並びはテキスト順で固定で、「やる順」も同じテキスト順です（上から順に進めます）。枠に入る単元は基礎（学習系統の根が浅い単元）から選ばれ、入らなかった単元は「コマ外」と薄く表示されます。「やる順」の番号（教室長が決めた順番）や単元の追加・除外は教室長画面（小中学生設定 →「❄️ 冬期カルテの調整」）から変更します。</div>
                         <div>※中1・中2は数学・英語＝講習テキストマスターβで原則7コマ。理科・社会は映像授業で実施するためカルテには出ません。</div>
