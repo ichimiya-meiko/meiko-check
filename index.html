@@ -9,13 +9,13 @@
   <meta http-equiv="Expires" content="-1"/>
   <meta name="robots" content="noarchive"/>
   <!-- v23: アプリバージョン情報（B対策） -->
-  <meta name="app-version" content="v164"/>
+  <meta name="app-version" content="v165"/>
   <meta name="app-build-date" content="2026-12-08"/>
   <!-- v24: 教室ロゴfavicon（オレンジ背景に白「明」） -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiNlYTU4MGMiLz48dGV4dCB4PSIzMiIgeT0iNDgiIGZvbnQtZmFtaWx5PSJIaXJhZ2lubyBLYWt1IEdvdGhpYyBQcm9OLCBZdSBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmI48L3RleHQ+PC9zdmc+"/>
   <!-- iOS Safari用（ホーム画面に追加されたとき用） -->
   <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiNlYTU4MGMiLz48dGV4dCB4PSIzMiIgeT0iNDgiIGZvbnQtZmFtaWx5PSJIaXJhZ2lubyBLYWt1IEdvdGhpYyBQcm9OLCBZdSBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmI48L3RleHQ+PC9zdmc+"/>
-  <title>明光義塾 チェックアプリ v164</title>
+  <title>明光義塾 チェックアプリ v165</title>
   <!-- v95: CDNバージョンを完全固定（react@18→18.3.1）。「最新版を勝手に取得」して破壊的変更で壊れる事故を根絶 -->
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
@@ -59,7 +59,8 @@
       // v158 冬期の対象教科を「通常授業の受講登録」から決めるようにした。県模試の個人票が無くても冬期カルテを組む（理解度が「−」になるだけで並び・コマ枠・やる順は従来どおり）。外部生が入るたびに冬期へ出てこない問題と、教室長画面で並び替え・外す・コマ数・指示が使えない問題をまとめて解消。教室長画面に「冬期で実施する教科」のオン・オフを追加（既定は受講登録、◯△✗がある教科は自動で残す）。
       // v159 第4回（12月）の県模試データを取り込んだのに合わせ、「模試の単元別正答率」の回の並びを実施順にした（文字列順で 10月→12月→4月→8月 になっていた）。
       // v160 第4回（12月）の県模試を理解度（A〜E）の判定に入れた。12月から変わった出題形式名の対応表（理科4形式・社会の歴史と公民・英語の小問集合と対話文・数学の関数）を追加し、カルテに12月模試の列を出す。冬期講習の途中で表が動かないよう、単元の選定（弱点70%未満）と並び順（正答率の低い順）は4月〜10月のままにしてある。
-      const APP_VERSION = "v164-20261216";  // v164 小学生の冬期練成ゼミでも、中学生の冬期カルテと同じように「単元を外す」「やる順を入れ替える」を教室長画面でできるようにした（教室長のご要望。プレテスト→単元の絞り込み→模試の流れで使う）。v163までは目次を全部そのまま上から進めるだけで、できる単元を飛ばしたり順番を変えたりできなかった。WK.shoPlan が winterAdj[教科] の order（やる順）と drop（外した単元）を当てた行を返すようにし、講師画面・集計・レポートが全部そこを通るようにした。教室長画面には ShoAdjList（↑↓・外す・＋で戻す・目次の順に戻す）を追加。外した単元は講師画面の下に「この冬期はやらない単元」として取り消し線で出る。◯△✗（winterProgress）には触らないので、外した単元に付いている記録も消えず、戻せばそのまま出る。行ID「教科|タグ|単元名」も不変。中学生が冬期だけ小学生の練成ゼミを使う特例（v163）でも同じ操作ができる。調整していない生徒の画面と集計はいっさい変わらない。
+      const APP_VERSION = "v165-20261216";  // v165 小学生の冬期練成ゼミにも「単元ごとの指示（かけるコマ数＋ひとこと）」を付けられるようにした（紗耶佳先生のご要望）。中学生の冬期カルテ（v155）と同じ仕組み・同じ保存先（winterNote__item__生徒名）で、集計もレポートも元から学年を区別していないので、足したのは画面2か所だけ。①教室長画面の単元リストに「✎ 指示」ボタンを追加（コマ数1〜4・定型5つ・自由入力40字）、②講師画面の練成ゼミの行に「🧑‍🏫 教室長より：」の帯を追加。色は分けた：教室長の指示＝オレンジの太枠（中学生と同じ）／県模試から作った冬期プランの注記＝黄色の点線に「📝 模試メモ：」の見出しを付けて読むだけと分かるようにした。指示は表示だけで、やる順・やる単元の数・◯△✗にはいっさい影響しない。中学生が冬期だけ小学生の練成ゼミを使う特例（v163）でも同じように指示を付けられる。中学生の冬期カルテの指示（現在22名56件）には触っていない。
+      // v164 小学生の冬期練成ゼミでも、中学生の冬期カルテと同じように「単元を外す」「やる順を入れ替える」を教室長画面でできるようにした（教室長のご要望。プレテスト→単元の絞り込み→模試の流れで使う）。v163までは目次を全部そのまま上から進めるだけで、できる単元を飛ばしたり順番を変えたりできなかった。WK.shoPlan が winterAdj[教科] の order（やる順）と drop（外した単元）を当てた行を返すようにし、講師画面・集計・レポートが全部そこを通るようにした。教室長画面には ShoAdjList（↑↓・外す・＋で戻す・目次の順に戻す）を追加。外した単元は講師画面の下に「この冬期はやらない単元」として取り消し線で出る。◯△✗（winterProgress）には触らないので、外した単元に付いている記録も消えず、戻せばそのまま出る。行ID「教科|タグ|単元名」も不変。中学生が冬期だけ小学生の練成ゼミを使う特例（v163）でも同じ操作ができる。調整していない生徒の画面と集計はいっさい変わらない。
       // v163 中学生が「冬期だけ」小学生の冬期練成ゼミを使う特例に対応した（教室長のご要望。現在1名）。v162は通常授業のテキスト設定から特例を決める形にしたが、実際は通常授業は中学生のテキストのままで冬期だけ小学生の本を使うので、持ち方を冬期側（winterAdj[教科].book）に変えた。教室長画面の「📗 小中学生設定」に中学生用の「❄️ 冬期だけ小学生の練成ゼミを使う（特例）」を追加し、算数・国語ごとに使う本（小2〜小6・小4発展）を選べる。本を選んだ教科だけ、講師画面の「❄️ 冬期講習」タブにその本の目次が全部出て単元ごとに◯△✗が付く。学年表示・県模試・志望校判定・英単語・テスト範囲・冬期カルテは中学生のまま。行ID「教科|タグ|単元名」は小学生と同じなので集計もレポートも同じ道を通る。v162で入れた通常授業のテキスト設定の中→小の学年選択は、使わないので元に戻した（学年違いのテキストの見出し表示だけ残した）。特例を設定していない生徒の画面と集計はいっさい変わらない。
       // v162 「中学生だが小学生のテキストを使う」特殊パターンに対応した（教室長のご要望。現在1名）。通常授業のテキスト設定（v76の「🔧 別学年」）はこれまで中学生なら中1〜中3、小学生なら小1〜小6の中だけで、中→小はまたげなかった。中学生の教科が「数学・英語」、小学生が「算数・国語」で教科名が違うのが理由。WK.shoSubjOf で 数学→算数 に読み替え、中学生の数学の枠に小学生のテキスト（小6W_算数 など）を割り当てられるようにした。割り当てると通常授業の単元リストがその小学生テキストになり、冬期も v161 の冬期練成ゼミの目次（その学年の算数）が出る。学年表示・県模試・志望校判定・英単語・テスト範囲は中学生のまま。記録キー（教科_単元ID）は中学生側の教科名のままなので、既存の◯△✗は1件も動かない。特例を設定していない生徒の画面と集計はいっさい変わらない。
       // v161 小学生の冬期を「冬期練成ゼミ（算数・国語）の目次を全部出す」形にした（教室長のご要望）。v160までは県模試から選んだ1教科2〜6項目しか出ず、テキストのどこまで進んだかが講師に分からなかった。WK.SHO_RENZEMI に2026年度冬期・標準編の目次（算数 小2〜小6＋小4発展編／国語 小2〜小6の計11冊、単元名とページ番号）を持たせ、冬期プランで選ばれた単元は教材名の丸数字で目次の行に重ねて「優先◯」「①最優先」「根拠」を出す。目次に重ならないプランの行（理科・社会・英語、発展編や他教材、通常授業コマ）は行IDを変えずに下の枠へ残すので、付いた◯△✗は1件も消えない。対象教科は中学生（v158）と同じく通常授業の受講登録から決まり、使う本は教室長画面で生徒ごとに切り替えられる。中学生のカルテ・記録・集計式はいっさい変更なし。
@@ -3738,7 +3739,9 @@ function TextbookModal({si,students,textbookOverrides,onSave,onClose}){
 //   プレテストの結果を見て「この単元はもうできる」を外し、残りを模試に向けて順に進める運用のため。
 //   保存先は winterAdj[教科] の order / drop。◯△✗（winterProgress）には触らないので、
 //   外した単元に付いている記録も消えない（戻せばそのまま出る）。
-function ShoAdjList({sName,grade,subj,adjAll,plan,onSave}){
+function ShoAdjList({sName,grade,subj,adjAll,plan,onSave,noteAll,onSaveNote}){
+  // v165: 単元ごとの指示（コマ数＋ひとこと）。中学生の冬期カルテ（v155）と同じ仕組み・同じ保存先。
+  const [noteOpen,setNoteOpen]=useState(null);
   const d=WK.shoDef(grade,subj,adjAll);
   if(!d) return null;
   const sp=WK.shoPlan(grade,subj,adjAll);
@@ -3762,8 +3765,12 @@ function ShoAdjList({sName,grade,subj,adjAll,plan,onSave}){
       </div>
       {rows.map((r,i)=>{
         const pl=mp.byNo[r.no-1]||null;
+        const nt=onSaveNote?WK.noteOf(noteAll,subj,r.id):null;
+        const nkey=`${sName}|${subj}|${r.id}`;
+        const nopen=noteOpen===nkey;
         return(
-          <div key={r.id} style={{display:'grid',gridTemplateColumns:'26px 1fr 40px 34px',gap:'6px',alignItems:'center',padding:'3px 0',borderBottom:'1px solid #f3f4f6'}}>
+          <React.Fragment key={r.id}>
+          <div style={{display:'grid',gridTemplateColumns:'26px 1fr 40px 34px',gap:'6px',alignItems:'center',padding:'3px 0',borderBottom:'1px solid #f3f4f6'}}>
             <span style={{fontWeight:'bold',textAlign:'center',fontSize:'12px'}}>{i+1}</span>
             <span style={{fontSize:'12px'}}>
               <span style={{fontSize:'10px',color:'#9ca3af',marginRight:'4px'}}>{r.no}</span>
@@ -3772,6 +3779,17 @@ function ShoAdjList({sName,grade,subj,adjAll,plan,onSave}){
               {pl&&<span style={{background:'#c2410c',color:'white',fontSize:'9.5px',fontWeight:'bold',borderRadius:'4px',padding:'0 5px',marginLeft:'5px'}}>優先{pl.n}</span>}
               {pl&&pl.z&&<span style={{background:ZBG[pl.z]||'#f3f4f6',color:ZCOL[pl.z]||'#6b7280',fontSize:'9.5px',fontWeight:'bold',borderRadius:'4px',padding:'0 5px',marginLeft:'4px'}}>{pl.z}</span>}
               {pl&&pl.w&&<span style={{fontSize:'10px',color:'#9ca3af',marginLeft:'5px'}}>🎯 {pl.w}</span>}
+              {/* v165: 県模試から作った冬期プランの注記（読むだけ。教室長の指示とは別物なので黄色の点線） */}
+              {pl&&pl.memo&&<span style={{display:'block',marginTop:'2px',fontSize:'10px',color:'#854d0e',background:'#fefce8',border:'1px dashed #fde047',borderRadius:'3px',padding:'1px 6px'}}>📝 模試メモ：{pl.memo}</span>}
+              {/* v165: 教室長が付けた単元ごとの指示。押すと下に入力欄が開く */}
+              {onSaveNote&&(
+                <button onClick={()=>setNoteOpen(nopen?null:nkey)}
+                  title={nt?'指示を編集する':'この単元に指示を付ける（コマ数・ひとこと）'}
+                  style={{display:'inline-block',marginTop:'2px',fontSize:'10px',padding:'1px 7px',borderRadius:'10px',cursor:'pointer',
+                    border:`1px solid ${nt?'#c2410c':'#d1d5db'}`,background:nt?'#c2410c':'white',color:nt?'white':'#6b7280',fontWeight:nt?'bold':'normal'}}>
+                  {nt?`🧑‍🏫 ${WK.noteText(nt)}`:'✎ 指示'}
+                </button>
+              )}
             </span>
             <span style={{display:'flex',gap:'2px'}}>
               <button disabled={i===0} onClick={()=>{const ids=rows.map(x=>x.id);[ids[i-1],ids[i]]=[ids[i],ids[i-1]];onSave(sName,subj,{order:ids});}}
@@ -3783,6 +3801,40 @@ function ShoAdjList({sName,grade,subj,adjAll,plan,onSave}){
               title="この単元を冬期から外す（◯△✗の記録は消えません）"
               style={{fontSize:'10px',padding:'2px 0',border:'1px solid #d1d5db',background:'white',color:'#6b7280',borderRadius:'3px',cursor:'pointer'}}>外す</button>
           </div>
+          {/* v165: 指示の入力欄（コマ数＋定型ボタン＋自由入力）。中学生の冬期カルテと同じ */}
+          {nopen&&onSaveNote&&(
+            <div style={{background:'#fff7ed',border:'1px solid #fdba74',borderRadius:'6px',padding:'8px 10px',margin:'2px 0 6px'}}>
+              <p style={{fontSize:'11px',fontWeight:'bold',color:'#7c2d12',marginBottom:'5px'}}>🧑‍🏫 「{r.name}」への指示（講師画面に出ます）</p>
+              <div style={{display:'flex',alignItems:'center',gap:'5px',flexWrap:'wrap',marginBottom:'5px'}}>
+                <span style={{fontSize:'11px',color:'#92400e',fontWeight:'bold'}}>かけるコマ数</span>
+                {WK.NOTE_KOMA.map(k=>(
+                  <button key={k} onClick={()=>onSaveNote(sName,subj,r.id,{k:(nt&&nt.k===k)?null:k})}
+                    style={{padding:'3px 11px',borderRadius:'12px',fontSize:'11px',fontWeight:'bold',cursor:'pointer',
+                      border:'1px solid #c2410c',background:(nt&&nt.k===k)?'#c2410c':'white',color:(nt&&nt.k===k)?'white':'#c2410c'}}>{k}コマ</button>
+                ))}
+                <span style={{fontSize:'10px',color:'#9ca3af'}}>（同じ数字をもう一度押すと解除）</span>
+              </div>
+              <div style={{display:'flex',alignItems:'center',gap:'5px',flexWrap:'wrap',marginBottom:'5px'}}>
+                <span style={{fontSize:'11px',color:'#92400e',fontWeight:'bold'}}>ひとこと</span>
+                {WK.NOTE_TAGS.map(tg=>(
+                  <button key={tg} onClick={()=>onSaveNote(sName,subj,r.id,{t:(nt&&nt.t===tg)?'':tg})}
+                    style={{padding:'3px 11px',borderRadius:'12px',fontSize:'11px',fontWeight:'bold',cursor:'pointer',
+                      border:'1px solid #b45309',background:(nt&&nt.t===tg)?'#b45309':'white',color:(nt&&nt.t===tg)?'white':'#b45309'}}>{tg}</button>
+                ))}
+              </div>
+              <div style={{display:'flex',alignItems:'center',gap:'6px',flexWrap:'wrap'}}>
+                <NoteTextInput value={nt?nt.t:''} onSave={v=>onSaveNote(sName,subj,r.id,{t:v})}/>
+                {nt&&<button onClick={()=>{if(window.confirm(`「${r.name}」の指示を消しますか？`))onSaveNote(sName,subj,r.id,{k:null,t:''});}}
+                  style={{fontSize:'11px',padding:'3px 10px',border:'1px solid #6b7280',background:'white',borderRadius:'4px',cursor:'pointer'}}>指示を消す</button>}
+                <button onClick={()=>setNoteOpen(null)} style={{fontSize:'11px',padding:'3px 10px',border:'1px solid #6b7280',background:'white',borderRadius:'4px',cursor:'pointer'}}>閉じる</button>
+                {nt&&nt.upd&&<span style={{fontSize:'10px',color:'#9ca3af'}}>更新日 {nt.upd}</span>}
+              </div>
+              <p style={{fontSize:'10px',color:'#9ca3af',marginTop:'5px'}}>
+                ※ この指示は講師画面に出すだけで、やる順や「やる単元の数」は変わりません（単元が勝手に消えないようにするためです）。
+              </p>
+            </div>
+          )}
+          </React.Fragment>
         );
       })}
       {rows.length===0&&<p style={{fontSize:'11px',color:'#b91c1c',padding:'4px 0'}}>やる単元が1つもありません（全部外しています）。</p>}
@@ -6966,7 +7018,8 @@ function DirectorSetting({jhWinter,jhWinterProg,jhWinterMaster,jhWinterAdj,jhWin
                               </span>
                             </div>
                             {/* v164: 本を選んだ教科は、やる順・単元の絞り込みもできる */}
-                            {cur&&<ShoAdjList sName={sNameC} grade={activeGrade} subj={subj} adjAll={adjAllC} plan={[]} onSave={jhSaveWinterAdj}/>}
+                            {cur&&<ShoAdjList sName={sNameC} grade={activeGrade} subj={subj} adjAll={adjAllC} plan={[]} onSave={jhSaveWinterAdj}
+                              noteAll={(jhWinterNote||{})[sNameC]||{}} onSaveNote={jhSaveWinterNote}/>}
                             </React.Fragment>
                           );
                         })}
@@ -7042,7 +7095,8 @@ function DirectorSetting({jhWinter,jhWinterProg,jhWinterMaster,jhWinterAdj,jhWin
                                   {cur&&<span style={{fontSize:'9px',background:'#c2410c',color:'white',borderRadius:'8px',padding:'1px 8px',fontWeight:'bold'}}>手動</span>}
                                 </div>
                                 {/* v164: やる順・単元の絞り込み（中学生の冬期カルテと同じ操作） */}
-                                <ShoAdjList sName={sName} grade={shoGD} subj={subj} adjAll={adjAll} plan={planD} onSave={jhSaveWinterAdj}/>
+                                <ShoAdjList sName={sName} grade={shoGD} subj={subj} adjAll={adjAll} plan={planD} onSave={jhSaveWinterAdj}
+                                  noteAll={(jhWinterNote||{})[sName]||{}} onSaveNote={jhSaveWinterNote}/>
                               </div>
                             );
                           })}
@@ -11242,7 +11296,12 @@ function App(){
                                       {p.w&&<span>🎯 根拠：{p.w}</span>}
                                     </div>
                                   )}
-                                  {p&&p.memo&&<div style={{fontSize:'11px',color:'#92400e',background:'#fffbeb',border:'1px solid #fde68a',borderRadius:'4px',padding:'4px 8px',marginBottom:'6px'}}>{p.memo}</div>}
+                                  {/* v165: 県模試から作った冬期プランの注記（読むだけ）。黄色の点線で、下の教室長の指示と見分けられるようにする */}
+                                  {p&&p.memo&&<div style={{fontSize:'11px',color:'#854d0e',background:'#fefce8',border:'1px dashed #fde047',borderRadius:'4px',padding:'4px 8px',marginBottom:'6px'}}>📝 模試メモ：{p.memo}</div>}
+                                  {/* v165: 教室長が付けた単元ごとの指示（中学生の冬期カルテと同じオレンジの枠） */}
+                                  {(()=>{const nt=WK.noteOf(noteAll,subj,r.id);return nt?(
+                                    <div style={{fontSize:'12px',fontWeight:'bold',color:'#7c2d12',background:'#ffedd5',border:'2px solid #fb923c',borderRadius:'4px',padding:'3px 7px',marginBottom:'6px'}}>🧑‍🏫 教室長より：{WK.noteText(nt)}</div>
+                                  ):null;})()}
                                   <div style={{display:'flex',alignItems:'center',gap:'4px',flexWrap:'wrap'}}>
                                     {['未','◯','△','✗'].map(opt=>{
                                       const on=st===opt;
@@ -11302,7 +11361,8 @@ function App(){
                                       {p.w&&<span>🎯 根拠：{p.w}</span>}
                                     </div>
                                   )}
-                                  {p.memo&&<div style={{fontSize:'11px',color:'#92400e',background:'#fffbeb',border:'1px solid #fde68a',borderRadius:'4px',padding:'4px 8px',marginBottom:'6px'}}>{p.memo}</div>}
+                                  {/* v165: 県模試から作った冬期プランの注記（読むだけ）。教室長の指示と見分けるため黄色の点線にする */}
+                                  {p.memo&&<div style={{fontSize:'11px',color:'#854d0e',background:'#fefce8',border:'1px dashed #fde047',borderRadius:'4px',padding:'4px 8px',marginBottom:'6px'}}>📝 模試メモ：{p.memo}</div>}
                                   <div style={{display:'flex',alignItems:'center',gap:'4px',flexWrap:'wrap'}}>
                                     {['未','◯','△','✗'].map(opt=>{
                                       const on=st===opt;
