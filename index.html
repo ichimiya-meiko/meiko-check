@@ -9,13 +9,13 @@
   <meta http-equiv="Expires" content="-1"/>
   <meta name="robots" content="noarchive"/>
   <!-- v23: アプリバージョン情報（B対策） -->
-  <meta name="app-version" content="v162"/>
+  <meta name="app-version" content="v163"/>
   <meta name="app-build-date" content="2026-12-08"/>
   <!-- v24: 教室ロゴfavicon（オレンジ背景に白「明」） -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiNlYTU4MGMiLz48dGV4dCB4PSIzMiIgeT0iNDgiIGZvbnQtZmFtaWx5PSJIaXJhZ2lubyBLYWt1IEdvdGhpYyBQcm9OLCBZdSBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmI48L3RleHQ+PC9zdmc+"/>
   <!-- iOS Safari用（ホーム画面に追加されたとき用） -->
   <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiNlYTU4MGMiLz48dGV4dCB4PSIzMiIgeT0iNDgiIGZvbnQtZmFtaWx5PSJIaXJhZ2lubyBLYWt1IEdvdGhpYyBQcm9OLCBZdSBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmI48L3RleHQ+PC9zdmc+"/>
-  <title>明光義塾 チェックアプリ v162</title>
+  <title>明光義塾 チェックアプリ v163</title>
   <!-- v95: CDNバージョンを完全固定（react@18→18.3.1）。「最新版を勝手に取得」して破壊的変更で壊れる事故を根絶 -->
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
@@ -59,7 +59,8 @@
       // v158 冬期の対象教科を「通常授業の受講登録」から決めるようにした。県模試の個人票が無くても冬期カルテを組む（理解度が「−」になるだけで並び・コマ枠・やる順は従来どおり）。外部生が入るたびに冬期へ出てこない問題と、教室長画面で並び替え・外す・コマ数・指示が使えない問題をまとめて解消。教室長画面に「冬期で実施する教科」のオン・オフを追加（既定は受講登録、◯△✗がある教科は自動で残す）。
       // v159 第4回（12月）の県模試データを取り込んだのに合わせ、「模試の単元別正答率」の回の並びを実施順にした（文字列順で 10月→12月→4月→8月 になっていた）。
       // v160 第4回（12月）の県模試を理解度（A〜E）の判定に入れた。12月から変わった出題形式名の対応表（理科4形式・社会の歴史と公民・英語の小問集合と対話文・数学の関数）を追加し、カルテに12月模試の列を出す。冬期講習の途中で表が動かないよう、単元の選定（弱点70%未満）と並び順（正答率の低い順）は4月〜10月のままにしてある。
-      const APP_VERSION = "v162-20261215";  // v162 「中学生だが小学生のテキストを使う」特殊パターンに対応した（教室長のご要望。現在1名）。通常授業のテキスト設定（v76の「🔧 別学年」）はこれまで中学生なら中1〜中3、小学生なら小1〜小6の中だけで、中→小はまたげなかった。中学生の教科が「数学・英語」、小学生が「算数・国語」で教科名が違うのが理由。WK.shoSubjOf で 数学→算数 に読み替え、中学生の数学の枠に小学生のテキスト（小6W_算数 など）を割り当てられるようにした。割り当てると通常授業の単元リストがその小学生テキストになり、冬期も v161 の冬期練成ゼミの目次（その学年の算数）が出る。学年表示・県模試・志望校判定・英単語・テスト範囲は中学生のまま。記録キー（教科_単元ID）は中学生側の教科名のままなので、既存の◯△✗は1件も動かない。特例を設定していない生徒の画面と集計はいっさい変わらない。
+      const APP_VERSION = "v163-20261216";  // v163 中学生が「冬期だけ」小学生の冬期練成ゼミを使う特例に対応した（教室長のご要望。現在1名）。v162は通常授業のテキスト設定から特例を決める形にしたが、実際は通常授業は中学生のテキストのままで冬期だけ小学生の本を使うので、持ち方を冬期側（winterAdj[教科].book）に変えた。教室長画面の「📗 小中学生設定」に中学生用の「❄️ 冬期だけ小学生の練成ゼミを使う（特例）」を追加し、算数・国語ごとに使う本（小2〜小6・小4発展）を選べる。本を選んだ教科だけ、講師画面の「❄️ 冬期講習」タブにその本の目次が全部出て単元ごとに◯△✗が付く。学年表示・県模試・志望校判定・英単語・テスト範囲・冬期カルテは中学生のまま。行ID「教科|タグ|単元名」は小学生と同じなので集計もレポートも同じ道を通る。v162で入れた通常授業のテキスト設定の中→小の学年選択は、使わないので元に戻した（学年違いのテキストの見出し表示だけ残した）。特例を設定していない生徒の画面と集計はいっさい変わらない。
+      // v162 「中学生だが小学生のテキストを使う」特殊パターンに対応した（教室長のご要望。現在1名）。通常授業のテキスト設定（v76の「🔧 別学年」）はこれまで中学生なら中1〜中3、小学生なら小1〜小6の中だけで、中→小はまたげなかった。中学生の教科が「数学・英語」、小学生が「算数・国語」で教科名が違うのが理由。WK.shoSubjOf で 数学→算数 に読み替え、中学生の数学の枠に小学生のテキスト（小6W_算数 など）を割り当てられるようにした。割り当てると通常授業の単元リストがその小学生テキストになり、冬期も v161 の冬期練成ゼミの目次（その学年の算数）が出る。学年表示・県模試・志望校判定・英単語・テスト範囲は中学生のまま。記録キー（教科_単元ID）は中学生側の教科名のままなので、既存の◯△✗は1件も動かない。特例を設定していない生徒の画面と集計はいっさい変わらない。
       // v161 小学生の冬期を「冬期練成ゼミ（算数・国語）の目次を全部出す」形にした（教室長のご要望）。v160までは県模試から選んだ1教科2〜6項目しか出ず、テキストのどこまで進んだかが講師に分からなかった。WK.SHO_RENZEMI に2026年度冬期・標準編の目次（算数 小2〜小6＋小4発展編／国語 小2〜小6の計11冊、単元名とページ番号）を持たせ、冬期プランで選ばれた単元は教材名の丸数字で目次の行に重ねて「優先◯」「①最優先」「根拠」を出す。目次に重ならないプランの行（理科・社会・英語、発展編や他教材、通常授業コマ）は行IDを変えずに下の枠へ残すので、付いた◯△✗は1件も消えない。対象教科は中学生（v158）と同じく通常授業の受講登録から決まり、使う本は教室長画面で生徒ごとに切り替えられる。中学生のカルテ・記録・集計式はいっさい変更なし。
       // v63b: 表示用バージョンは APP_VERSION ("vXX-YYYYMMDD?") から自動導出（手動更新漏れによる表示ズレを根絶）
       const APP_DISPLAY_VERSION = (APP_VERSION.match(/^(v\d+)/)||[,'?'])[1];  // 例: "v63"
@@ -1403,15 +1404,9 @@ const WK={
     return false;
   },
   winterSubjectsOf(grade,tbOv,adjAll,prog){
-    // v162: 通常授業で小学生のテキストを使っている枠（例：数学＝小6算数）は、
-    //   中学生の冬期カルテ（県模試＋講習テキストマスターβ）の対象から外す。
-    //   同じ教科が「中学生カルテ」と「小学生の練成ゼミ」の両方に出て二重になるのを防ぐため。
-    //   教室長が手でオンにしたときはそれが最優先（これまでどおり）。
-    const crossSlots=WK.shoCrossList(grade,tbOv).map(c=>c.slot);
     return WK.winterSubjectsFor(grade).filter(s=>{
       const on=WK.winterOnOf(adjAll,s);
       if(on!=null) return on;
-      if(crossSlots.indexOf(s)>=0) return false;
       return WK.winterTakes(tbOv,s)||WK.winterHasRec(prog,s);
     });
   },
@@ -1548,39 +1543,19 @@ const WK={
     return d.units.map((x,i)=>({id:`${subj}|${d.tag}|${x[0]}`,no:i+1,name:x[0],page:x[1]}));},
   // 小学生の冬期の教科は算数・国語（WK.subjectsFor は中学生向けに数学・英語・理科を返すので使わない）
   SHO_SUBJ:['算数','国語'],
-  // ── v162: 中学生が小学生のテキストを使う特例（例：中1だが小6算数）──
-  //   教室長が「テキスト設定」で数学に小学生のテキスト（小6W_算数 など）を割り当てると、
-  //   通常授業も冬期もその学年の小学生用に切り替わる。
-  //   学年表示・県模試・志望校判定・英単語は中学生のまま（学年そのものは変えない）。
-  //   教科名が中学生「数学」／小学生「算数」で違うので、ここで読み替える。
-  shoSubjOf(g,subj){
-    if(!g) return subj;
-    if(g.charAt(0)==='小') return subj==='数学'?'算数':subj;
-    return subj==='算数'?'数学':subj;
-  },
-  // 中学生側で小学生のテキストに切り替えられる枠（英語は小学生用テキストが無いので対象外）
-  SHO_CHU_SLOTS:['数学'],
-  //   通常授業のテキスト設定が「小◯＊_算数／国語」ならその学年と教科を返す
-  shoCrossOf(tbOv,slot){
-    const v=((tbOv||{})||{})[slot];
-    const m=(typeof v==='string')?/^(小[1-6])[XYZW]_(算数|国語)$/.exec(v):null;
-    return m?{grade:m[1],subj:m[2]}:null;
-  },
-  shoCrossList(grade,tbOv){
+  // ── v163: 中学生が「冬期だけ」小学生の冬期練成ゼミを使う特例 ──
+  //   通常授業は中学生のテキストのまま（学年表示・県模試・志望校判定・英単語・テスト範囲も中学生のまま）。
+  //   教室長が冬期の設定で「使う本」（winterAdj[教科].book）を選んだときだけ有効になる。
+  //   本の指定は小学生と同じ shoBookOf / shoBookKey を通るので、集計も講師画面も同じ道を通る。
+  shoCrossList(grade,adjAll){
     if(!grade||grade.charAt(0)!=='中') return [];
     const out=[];
-    WK.SHO_CHU_SLOTS.forEach(slot=>{
-      const c=WK.shoCrossOf(tbOv,slot);
-      if(c&&WK.SHO_RENZEMI[`${c.grade}|${c.subj}`]) out.push({slot,subj:c.subj,grade:c.grade});
-    });
+    WK.SHO_SUBJ.forEach(subj=>{const b=WK.shoBookOf(adjAll,subj); if(b) out.push({subj,book:b});});
     return out;
   },
-  // 冬期練成ゼミで使う学年（小学生＝実学年／中学生の特例＝割り当てた小学生の学年）
-  shoGradeOf(grade,tbOv){const cl=WK.shoCrossList(grade,tbOv);return cl.length?cl[0].grade:grade;},
-  shoSubjectsFor(grade,adjAll,tbOv){
-    const cl=WK.shoCrossList(grade,tbOv);
-    // v162: 中学生の特例は、割り当てた教科（算数）だけを冬期練成ゼミの対象にする
-    if(cl.length) return cl.map(c=>c.subj).filter(sb=>!!WK.shoBookKey(WK.shoGradeOf(grade,tbOv),sb,adjAll));
+  shoSubjectsFor(grade,adjAll){
+    // v163: 中学生は、教室長が冬期の設定で本を選んだ教科だけが対象
+    if(grade&&grade.charAt(0)==='中') return WK.SHO_SUBJ.filter(s=>!!WK.shoBookOf(adjAll,s));
     if(!grade||grade.charAt(0)!=='小') return [];
     return WK.SHO_SUBJ.filter(s=>!!WK.shoBookKey(grade,s,adjAll));
   },
@@ -1588,12 +1563,11 @@ const WK={
   //   小学生は「冬期だけ国語を取る」ことが多く、通常授業が受講なしでも県模試から作った
   //   冬期プランにその教科が入っていることがあるので、プランがあればそれも対象にする。
   shoSubjectsOf(grade,tbOv,adjAll,prog,plan){
-    // v162: 中学生の特例は、通常授業でそのテキストを使っている＝冬期も対象（既定でオン）
-    const cross=WK.shoCrossList(grade,tbOv).length>0;
-    return WK.shoSubjectsFor(grade,adjAll,tbOv).filter(s=>{
+    const isChuG=!!grade&&grade.charAt(0)==='中';
+    return WK.shoSubjectsFor(grade,adjAll).filter(s=>{
       const on=WK.winterOnOf(adjAll,s);
       if(on!=null) return on; // 教室長が手でオン・オフしたときはそれが最優先
-      if(cross) return true;
+      if(isChuG) return true; // v163: 中学生は本を選んである＝使う
       return WK.winterTakes(tbOv,s)||WK.winterHasRec(prog,s)||(plan||[]).some(p=>(p.s||'')===s);
     });
   },
@@ -3575,15 +3549,10 @@ function TextbookModal({si,students,textbookOverrides,onSave,onClose}){
   // キーから学年プレフィックスを取り出す（例 中1Y_数学→中1 / 小3X_算数→小3）
   const gradeOfKey=(k)=>{const m=/^(小[1-6]|中[1-3])/.exec(k||"");return m?m[1]:null;};
   const subjectsOwn=GRADE_SUBJECTS[grade]||[];
-  // v162: 中学生でも小学生のテキストを選べるようにした（中1だが小6算数、など）。
-  //   小学生のテキストは教科名が「算数・国語」なので 数学→算数 に読み替える（WK.shoSubjOf）。
-  //   英語は小学生用のテキストが無いため、英語の学年候補には小学生の学年を出さない。
-  const sjOf=(g,subj)=>WK.shoSubjOf(g,subj);
-  const SHO_GRADES=["小1","小2","小3","小4","小5","小6"];
-  const gradeChoicesFor=(subj)=>{
-    if(!isMiddle) return SHO_GRADES;
-    return ["中1","中2","中3"].concat(SHO_GRADES.filter(g=>CHAPTERS[`${g}Y_${sjOf(g,subj)}`]));
-  };
+  // v163: 通常授業のテキストは中学生なら中1〜中3、小学生なら小1〜小6の中だけ（v161までと同じ）。
+  //   「中学生だが冬期だけ小学生の練成ゼミを使う」特例は、冬期の設定側（WK.shoBookOf）で持つ。
+  const gradeChoices=isMiddle?["中1","中2","中3"]:["小1","小2","小3","小4","小5","小6"];
+  const sjOf=(g,subj)=>subj;
   // v76: specialGrades = 科目ごとの「別学年指定」オブジェクト。nullは通常（実学年）
   // 既存overrideが学年違いの科目があれば、その科目だけ特別モードで開始（既存データ保護）
   const initSpecialGrades=(()=>{
@@ -3604,7 +3573,7 @@ function TextbookModal({si,students,textbookOverrides,onSave,onClose}){
     const init={};
     subjectsOwn.forEach(subj=>{
       const ag=specialGrades[subj]||grade;
-      init[subj]=overrides[subj]||`${ag}Y_${sjOf(ag,subj)}`;
+      init[subj]=overrides[subj]||`${ag}Y_${subj}`;
     });
     return init;
   });
@@ -3615,7 +3584,7 @@ function TextbookModal({si,students,textbookOverrides,onSave,onClose}){
     const ag=activeGradeOf(subj);
     const aNum=Number(ag.replace(/[^0-9]/g,""));
     const aIsMiddle=ag.startsWith("中");
-    const sj=sjOf(ag,subj);   // v162: 選んだ学年側の教科名（中1の数学→小6なら算数）
+    const sj=subj;
     if(aIsMiddle){
       return [
         {value:`${ag}Y_${sj}`,label:`${ag} α+10`,color:"#dcfce7",textColor:"#166534"},
@@ -3652,13 +3621,13 @@ function TextbookModal({si,students,textbookOverrides,onSave,onClose}){
   const pickSubjGrade=(subj,g)=>{
     setSpecialGrades(p=>({...p,[subj]:g===grade?null:g}));
     setOpenPicker(p=>({...p,[subj]:false}));
-    setVals(p=>({...p,[subj]:(gradeOfKey(overrides[subj])===g)?overrides[subj]:`${g}Y_${sjOf(g,subj)}`}));
+    setVals(p=>({...p,[subj]:(gradeOfKey(overrides[subj])===g)?overrides[subj]:`${g}Y_${subj}`}));
   };
   // v76: 科目を通常学年に戻す
   const backSubjToNormal=(subj)=>{
     setSpecialGrades(p=>({...p,[subj]:null}));
     setOpenPicker(p=>({...p,[subj]:false}));
-    setVals(p=>({...p,[subj]:(gradeOfKey(overrides[subj])===grade&&overrides[subj])?overrides[subj]:`${grade}Y_${sjOf(grade,subj)}`}));
+    setVals(p=>({...p,[subj]:(gradeOfKey(overrides[subj])===grade&&overrides[subj])?overrides[subj]:`${grade}Y_${subj}`}));
   };
   const anySpecial=subjectsOwn.some(s=>specialGrades[s]!=null);
   const stuName=students[si]?.replace(/（.+?）/,"")||"";
@@ -3699,7 +3668,7 @@ function TextbookModal({si,students,textbookOverrides,onSave,onClose}){
                 <div style={{background:"#f5f3ff",border:"1px solid #ddd6fe",borderRadius:"6px",padding:"8px",marginBottom:"8px"}}>
                   <div style={{fontSize:"10px",color:"#6d28d9",fontWeight:"bold",marginBottom:"6px"}}>学年を選択（{subj}のみ変更）</div>
                   <div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>
-                    {gradeChoicesFor(subj).filter(g=>g!==grade).map(g=>(
+                    {gradeChoices.filter(g=>g!==grade).map(g=>(
                       <button key={g} onClick={()=>pickSubjGrade(subj,g)}
                         style={{padding:"5px 10px",borderRadius:"5px",border:"2px solid #ddd6fe",background:"white",color:"#6d28d9",cursor:"pointer",fontSize:"11px",fontWeight:"bold"}}>
                         {g}
@@ -4569,18 +4538,15 @@ function winterStatsOf(fullName,W,P,master,adjMap,hensachiMap,tbOvByName,extraMa
       subjects.push({subj:s,units,outs:[],text,need:null,topKeys:tk,frame:null,reg:null,sho:shoSubj.indexOf(s)>=0});
     });
   }
-  // v162: 中学生が小学生のテキストを使う特例（中1だが小6算数など）は、冬期も練成ゼミの目次を出す。
-  //   中学生の県模試から作る冬期カルテとは別枠なので、カルテに同じ教科があっても二重にはならない
-  //   （カルテは数学・英語、こちらは算数・国語）。
+  // v163: 中学生が「冬期だけ」小学生の冬期練成ゼミを使う特例。教室長が本を選んだ教科だけ出す。
+  //   中学生の冬期カルテ（数学・英語・理科・社会）とは教科名が違うので二重にはならない。
   if(isChu(grade)){
     const adjAllC=(adjMap||{})[n]||{};
-    const tbC=(tbOvByName||{})[n];
-    const shoGC=WK.shoGradeOf(grade,tbC);
-    WK.shoSubjectsOf(grade,tbC,adjAllC,prog,[]).forEach(sb=>{
+    WK.shoSubjectsOf(grade,(tbOvByName||{})[n],adjAllC,prog,[]).forEach(sb=>{
       if(subjects.some(x=>x.subj===sb)) return;
-      const d=WK.shoDef(shoGC,sb,adjAllC); if(!d) return;
+      const d=WK.shoDef(grade,sb,adjAllC); if(!d) return;
       subjects.push({subj:sb,
-        units:WK.shoRows(shoGC,sb,adjAllC).map(r=>({key:r.id,name:r.name,level:'',koma:0,page:r.page,zone:''})),
+        units:WK.shoRows(grade,sb,adjAllC).map(r=>({key:r.id,name:r.name,level:'',koma:0,page:r.page,zone:''})),
         outs:[],text:d.text,need:null,topKeys:[],frame:null,reg:null,sho:true});
     });
   }
@@ -6861,23 +6827,64 @@ function DirectorSetting({jhWinter,jhWinterProg,jhWinterMaster,jhWinterAdj,jhWin
                     どの教科を冬期で実施するかは、中学生（v158）と同じく通常授業の受講登録を既定にする。
                     使う本は学年どおりの標準編が既定で、中学受験の生徒などはここで発展編に切り替える。
                     どちらも winterAdj__item__生徒名 に保存するので、◯△✗（winterProgress）には触らない。 */}
-                {/* v162: 中学生でも「通常授業で小学生のテキストを使う」特例の生徒にはこのパネルを出す */}
-                {(()=>{
+                {/* ── v163: 中学生が「冬期だけ」小学生の冬期練成ゼミを使う特例 ──
+                    通常授業は中学生のテキストのまま。ここで本を選んだ教科だけ、
+                    講師画面の「❄️ 冬期講習」タブにその本の目次が出る。 */}
+                {activeGrade&&activeGrade.charAt(0)==='中'&&(()=>{
+                  const sNameC=stripGrade(jhFullName);
+                  const adjAllC=(jhWinterAdj||{})[sNameC]||{};
+                  const onC=WK.shoSubjectsOf(activeGrade,jhTextbookOverridesByName[sNameC],adjAllC,(jhWinterProg||{})[sNameC]||{},[]);
+                  return(
+                    <div style={{marginBottom:'12px',padding:'12px',background:'#f5f3ff',borderRadius:'10px',border:'1px solid #c4b5fd'}}>
+                      <p style={{fontWeight:'bold',fontSize:'14px',color:'#5b21b6',marginBottom:'4px'}}>❄️ 冬期だけ小学生の練成ゼミを使う（特例）</p>
+                      <p style={{fontSize:'11px',color:'#4c1d95',marginBottom:'8px'}}>
+                        中学生だが<b>冬期講習だけ小学生の冬期練成ゼミを使う</b>生徒用です（通常授業のテキストは中学生のまま変わりません）。
+                        本を選ぶと、講師画面の「❄️ 冬期講習」タブに<b>その本の目次が全部</b>出て、単元ごとに◯△✗が付けられます。
+                        教室長画面の「📊 進捗ダッシュボード →❄️ 冬期講習の進捗」と📄レポートにも入ります。
+                      </p>
+                      <div style={{display:'flex',flexDirection:'column',gap:'6px'}}>
+                        {WK.SHO_SUBJ.map(subj=>{
+                          const cur=WK.shoBookOf(adjAllC,subj);
+                          const d=cur?WK.SHO_RENZEMI[`${cur}|${subj}`]:null;
+                          return(
+                            <div key={'chusho_'+subj} style={{display:'flex',alignItems:'center',gap:'8px',flexWrap:'wrap',background:'white',border:'1px solid #ddd6fe',borderRadius:'6px',padding:'6px 10px'}}>
+                              <span style={{fontSize:'12px',fontWeight:'bold',color:'#5b21b6',minWidth:'38px'}}>{subj}</span>
+                              <select value={cur||''} onChange={e=>{const v=e.target.value;jhSaveWinterAdj(sNameC,subj,{book:v===''?null:v});}}
+                                style={{fontSize:'12px',padding:'3px 6px',border:'1px solid #9ca3af',borderRadius:'4px'}}>
+                                <option value="">使わない</option>
+                                {WK.shoBookOptions(subj).map(b=>(
+                                  <option key={b} value={b}>冬期練成ゼミ {b}{subj}</option>
+                                ))}
+                              </select>
+                              <span style={{fontSize:'11px',color:d?'#5b21b6':'#9ca3af'}}>
+                                {d?`${d.text}・全${d.units.length}単元`:'（この教科は使いません）'}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <p style={{fontSize:'10px',color:'#7c3aed',marginTop:'6px'}}>
+                        ※ 選ぶとすぐ保存され、全員の端末に反映されます。「使わない」に戻しても、つけた◯△✗の記録は消えません（もう一度同じ本を選べばそのまま出ます）。
+                        {onC.length>0&&<span>　いま出している教科：<b>{onC.join('・')}</b></span>}
+                      </p>
+                    </div>
+                  );
+                })()}
+
+                {/* ── v161: 冬期練成ゼミの設定（小学生）── */}
+                {activeGrade&&activeGrade.charAt(0)==='小'&&(()=>{
                   const sName=stripGrade(jhFullName);
                   const adjAll=(jhWinterAdj||{})[sName]||{};
                   const progD=(jhWinterProg||{})[sName]||{};
                   const tbOvD=jhTextbookOverridesByName[sName];
                   const planD=(((jhWinter||{})[sName]||{}).plan)||[]; // 県模試から作った冬期プラン
-                  const crossD=WK.shoCrossList(activeGrade,tbOvD);        // v162: 中学生の特例
-                  const isShoD=!!activeGrade&&activeGrade.charAt(0)==='小';
-                  if(!isShoD&&crossD.length===0) return null;
-                  const shoGD=WK.shoGradeOf(activeGrade,tbOvD);           // 練成ゼミに使う学年
-                  const cand=(crossD.length?crossD.map(c=>c.subj):WK.SHO_SUBJ).filter(s=>WK.shoBookOptions(s).length>0);
+                  const shoGD=activeGrade;
+                  const cand=WK.SHO_SUBJ.filter(s=>WK.shoBookOptions(s).length>0);
                   if(cand.length===0) return null;
                   const onSubjects=WK.shoSubjectsOf(activeGrade,tbOvD,adjAll,progD,planD);
                   return(
                     <div style={{marginBottom:'12px',padding:'12px',background:'#e0f2fe',borderRadius:'10px',border:'1px solid #7dd3fc'}}>
-                      <p style={{fontWeight:'bold',fontSize:'14px',color:'#075985',marginBottom:'4px'}}>❄️ 冬期練成ゼミの設定（{crossD.length?`${activeGrade}・${shoGD}のテキストを使う特例`:'小学生'}）</p>
+                      <p style={{fontWeight:'bold',fontSize:'14px',color:'#075985',marginBottom:'4px'}}>❄️ 冬期練成ゼミの設定（小学生）</p>
                       <p style={{fontSize:'11px',color:'#0c4a6e',marginBottom:'8px'}}>
                         オンにした教科は、講師画面の「❄️ 冬期講習」タブに<b>練成ゼミの目次が全部</b>出て、単元ごとに◯△✗が付けられます。
                         県模試から作った冬期プランで選ばれた単元には、同じ行に「優先◯」が重なって出ます。
@@ -6890,10 +6897,9 @@ function DirectorSetting({jhWinter,jhWinterProg,jhWinterMaster,jhWinterAdj,jhWin
                           const auto=WK.winterTakes(tbOvD,subj);
                           const rec=WK.winterHasRec(progD,subj);
                           const inPlan=planD.some(p=>(p.s||'')===subj);
-                          const auto2=crossD.length>0?true:(auto||rec||inPlan); // v162: 特例は既定オン
+                          const auto2=auto||rec||inPlan;
                           const on=manual!=null?manual:auto2;
                           const why=manual!=null?(manual?'教室長がオンにしています':'教室長がオフにしています')
-                            :crossD.length>0?`通常授業で${shoGD}のテキストを使っているので自動でオン`
                             :auto?'通常授業で受講しているので自動でオン':rec?'冬期の◯△✗がついているので自動でオン':inPlan?'県模試から作った冬期プランにこの教科があるので自動でオン':'通常授業で受講なしなので自動でオフ';
                           return(
                             <button key={subj} onClick={()=>{
@@ -10830,9 +10836,7 @@ function App(){
                 //   冬期プランで選ばれた単元は同じ行に重ね、重ならなかった行だけ下の「授業カリキュラム」に残す。
                 const adjAllS=jhWinterAdj[sN]||{};
                 const shoSubj=WK.shoSubjectsOf(activeGrade,jhTextbookOverridesByName[sN],adjAllS,prog,plan);
-                // v162: 練成ゼミに使う学年。小学生＝実学年／中学生の特例＝割り当てた小学生の学年
-                const shoG=WK.shoGradeOf(activeGrade,jhTextbookOverridesByName[sN]);
-                const shoMap={}; shoSubj.forEach(s=>{shoMap[s]=WK.shoPlanOn(shoG,s,adjAllS,plan);});
+                const shoMap={}; shoSubj.forEach(s=>{shoMap[s]=WK.shoPlanOn(activeGrade,s,adjAllS,plan);});
                 const shoUsed=p=>shoSubj.some(s=>shoMap[s].used.has(p));
                 const hasKarte=karteSubjects.length>0||plan.length>0;
                 const hasExam=exam.length>0; // 県模試の正答率があるか（理解度・学習系統図・宿題案に使う）
@@ -11088,8 +11092,8 @@ function App(){
                         テキスト1冊の目次を全部出して、単元ごとに◯△✗を付ける。
                         県模試から作った冬期プランで選ばれた単元には「優先◯」「①最優先」「根拠」を重ねて出す。 */}
                     {shoSubj.length>0&&shoSubj.map(subj=>{
-                      const d=WK.shoDef(shoG,subj,adjAllS);
-                      const srows=WK.shoRows(shoG,subj,adjAllS);
+                      const d=WK.shoDef(activeGrade,subj,adjAllS);
+                      const srows=WK.shoRows(activeGrade,subj,adjAllS);
                       const mp=shoMap[subj];
                       const sdone=srows.filter(r=>(prog[r.id]||{}).status==='◯').length;
                       const selN=Object.keys(mp.byNo).length;
