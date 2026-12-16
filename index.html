@@ -9,13 +9,13 @@
   <meta http-equiv="Expires" content="-1"/>
   <meta name="robots" content="noarchive"/>
   <!-- v23: アプリバージョン情報（B対策） -->
-  <meta name="app-version" content="v163"/>
+  <meta name="app-version" content="v164"/>
   <meta name="app-build-date" content="2026-12-08"/>
   <!-- v24: 教室ロゴfavicon（オレンジ背景に白「明」） -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiNlYTU4MGMiLz48dGV4dCB4PSIzMiIgeT0iNDgiIGZvbnQtZmFtaWx5PSJIaXJhZ2lubyBLYWt1IEdvdGhpYyBQcm9OLCBZdSBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmI48L3RleHQ+PC9zdmc+"/>
   <!-- iOS Safari用（ホーム画面に追加されたとき用） -->
   <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiNlYTU4MGMiLz48dGV4dCB4PSIzMiIgeT0iNDgiIGZvbnQtZmFtaWx5PSJIaXJhZ2lubyBLYWt1IEdvdGhpYyBQcm9OLCBZdSBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmI48L3RleHQ+PC9zdmc+"/>
-  <title>明光義塾 チェックアプリ v163</title>
+  <title>明光義塾 チェックアプリ v164</title>
   <!-- v95: CDNバージョンを完全固定（react@18→18.3.1）。「最新版を勝手に取得」して破壊的変更で壊れる事故を根絶 -->
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
@@ -59,7 +59,8 @@
       // v158 冬期の対象教科を「通常授業の受講登録」から決めるようにした。県模試の個人票が無くても冬期カルテを組む（理解度が「−」になるだけで並び・コマ枠・やる順は従来どおり）。外部生が入るたびに冬期へ出てこない問題と、教室長画面で並び替え・外す・コマ数・指示が使えない問題をまとめて解消。教室長画面に「冬期で実施する教科」のオン・オフを追加（既定は受講登録、◯△✗がある教科は自動で残す）。
       // v159 第4回（12月）の県模試データを取り込んだのに合わせ、「模試の単元別正答率」の回の並びを実施順にした（文字列順で 10月→12月→4月→8月 になっていた）。
       // v160 第4回（12月）の県模試を理解度（A〜E）の判定に入れた。12月から変わった出題形式名の対応表（理科4形式・社会の歴史と公民・英語の小問集合と対話文・数学の関数）を追加し、カルテに12月模試の列を出す。冬期講習の途中で表が動かないよう、単元の選定（弱点70%未満）と並び順（正答率の低い順）は4月〜10月のままにしてある。
-      const APP_VERSION = "v163-20261216";  // v163 中学生が「冬期だけ」小学生の冬期練成ゼミを使う特例に対応した（教室長のご要望。現在1名）。v162は通常授業のテキスト設定から特例を決める形にしたが、実際は通常授業は中学生のテキストのままで冬期だけ小学生の本を使うので、持ち方を冬期側（winterAdj[教科].book）に変えた。教室長画面の「📗 小中学生設定」に中学生用の「❄️ 冬期だけ小学生の練成ゼミを使う（特例）」を追加し、算数・国語ごとに使う本（小2〜小6・小4発展）を選べる。本を選んだ教科だけ、講師画面の「❄️ 冬期講習」タブにその本の目次が全部出て単元ごとに◯△✗が付く。学年表示・県模試・志望校判定・英単語・テスト範囲・冬期カルテは中学生のまま。行ID「教科|タグ|単元名」は小学生と同じなので集計もレポートも同じ道を通る。v162で入れた通常授業のテキスト設定の中→小の学年選択は、使わないので元に戻した（学年違いのテキストの見出し表示だけ残した）。特例を設定していない生徒の画面と集計はいっさい変わらない。
+      const APP_VERSION = "v164-20261216";  // v164 小学生の冬期練成ゼミでも、中学生の冬期カルテと同じように「単元を外す」「やる順を入れ替える」を教室長画面でできるようにした（教室長のご要望。プレテスト→単元の絞り込み→模試の流れで使う）。v163までは目次を全部そのまま上から進めるだけで、できる単元を飛ばしたり順番を変えたりできなかった。WK.shoPlan が winterAdj[教科] の order（やる順）と drop（外した単元）を当てた行を返すようにし、講師画面・集計・レポートが全部そこを通るようにした。教室長画面には ShoAdjList（↑↓・外す・＋で戻す・目次の順に戻す）を追加。外した単元は講師画面の下に「この冬期はやらない単元」として取り消し線で出る。◯△✗（winterProgress）には触らないので、外した単元に付いている記録も消えず、戻せばそのまま出る。行ID「教科|タグ|単元名」も不変。中学生が冬期だけ小学生の練成ゼミを使う特例（v163）でも同じ操作ができる。調整していない生徒の画面と集計はいっさい変わらない。
+      // v163 中学生が「冬期だけ」小学生の冬期練成ゼミを使う特例に対応した（教室長のご要望。現在1名）。v162は通常授業のテキスト設定から特例を決める形にしたが、実際は通常授業は中学生のテキストのままで冬期だけ小学生の本を使うので、持ち方を冬期側（winterAdj[教科].book）に変えた。教室長画面の「📗 小中学生設定」に中学生用の「❄️ 冬期だけ小学生の練成ゼミを使う（特例）」を追加し、算数・国語ごとに使う本（小2〜小6・小4発展）を選べる。本を選んだ教科だけ、講師画面の「❄️ 冬期講習」タブにその本の目次が全部出て単元ごとに◯△✗が付く。学年表示・県模試・志望校判定・英単語・テスト範囲・冬期カルテは中学生のまま。行ID「教科|タグ|単元名」は小学生と同じなので集計もレポートも同じ道を通る。v162で入れた通常授業のテキスト設定の中→小の学年選択は、使わないので元に戻した（学年違いのテキストの見出し表示だけ残した）。特例を設定していない生徒の画面と集計はいっさい変わらない。
       // v162 「中学生だが小学生のテキストを使う」特殊パターンに対応した（教室長のご要望。現在1名）。通常授業のテキスト設定（v76の「🔧 別学年」）はこれまで中学生なら中1〜中3、小学生なら小1〜小6の中だけで、中→小はまたげなかった。中学生の教科が「数学・英語」、小学生が「算数・国語」で教科名が違うのが理由。WK.shoSubjOf で 数学→算数 に読み替え、中学生の数学の枠に小学生のテキスト（小6W_算数 など）を割り当てられるようにした。割り当てると通常授業の単元リストがその小学生テキストになり、冬期も v161 の冬期練成ゼミの目次（その学年の算数）が出る。学年表示・県模試・志望校判定・英単語・テスト範囲は中学生のまま。記録キー（教科_単元ID）は中学生側の教科名のままなので、既存の◯△✗は1件も動かない。特例を設定していない生徒の画面と集計はいっさい変わらない。
       // v161 小学生の冬期を「冬期練成ゼミ（算数・国語）の目次を全部出す」形にした（教室長のご要望）。v160までは県模試から選んだ1教科2〜6項目しか出ず、テキストのどこまで進んだかが講師に分からなかった。WK.SHO_RENZEMI に2026年度冬期・標準編の目次（算数 小2〜小6＋小4発展編／国語 小2〜小6の計11冊、単元名とページ番号）を持たせ、冬期プランで選ばれた単元は教材名の丸数字で目次の行に重ねて「優先◯」「①最優先」「根拠」を出す。目次に重ならないプランの行（理科・社会・英語、発展編や他教材、通常授業コマ）は行IDを変えずに下の枠へ残すので、付いた◯△✗は1件も消えない。対象教科は中学生（v158）と同じく通常授業の受講登録から決まり、使う本は教室長画面で生徒ごとに切り替えられる。中学生のカルテ・記録・集計式はいっさい変更なし。
       // v63b: 表示用バージョンは APP_VERSION ("vXX-YYYYMMDD?") から自動導出（手動更新漏れによる表示ズレを根絶）
@@ -1541,6 +1542,29 @@ const WK={
   shoDef(grade,subj,adjAll){const k=WK.shoBookKey(grade,subj,adjAll);return k?WK.SHO_RENZEMI[k]:null;},
   shoRows(grade,subj,adjAll){const d=WK.shoDef(grade,subj,adjAll);if(!d)return [];
     return d.units.map((x,i)=>({id:`${subj}|${d.tag}|${x[0]}`,no:i+1,name:x[0],page:x[1]}));},
+  // ── v164: 教室長が小学生の冬期練成ゼミでも「単元を外す」「やる順を入れ替える」をできるようにした ──
+  //   中学生の冬期カルテ（WK.build の add/drop/order）と同じ考え方・同じ保存先（winterAdj[教科]）。
+  //   rows＝冬期でやる単元（教室長の並び順）／outs＝外した単元（目次順のまま）／all＝目次全部。
+  //   r.no はテキストの目次番号で固定（県模試の冬期プランを丸数字で重ねるのに使うので動かさない）。
+  //   並び順に無いID（本を変えた・単元名が増えたとき）は後ろに回すだけで、記録は消えない。
+  shoPlan(grade,subj,adjAll){
+    const all=WK.shoRows(grade,subj,adjAll);
+    const a=((adjAll||{})[subj])||{};
+    const dropSet=new Set(Array.isArray(a.drop)?a.drop:[]);
+    const rows=all.filter(r=>!dropSet.has(r.id));
+    const order=Array.isArray(a.order)?a.order:null;
+    if(order&&order.length){
+      const pos={};order.forEach((id,i)=>{if(pos[id]==null)pos[id]=i;});
+      rows.sort((x,y)=>{
+        const px=pos[x.id],py=pos[y.id];
+        if(px==null&&py==null) return x.no-y.no;
+        if(px==null) return 1;
+        if(py==null) return -1;
+        return px-py;
+      });
+    }
+    return {rows,outs:all.filter(r=>dropSet.has(r.id)),all};
+  },
   // 小学生の冬期の教科は算数・国語（WK.subjectsFor は中学生向けに数学・英語・理科を返すので使わない）
   SHO_SUBJ:['算数','国語'],
   // ── v163: 中学生が「冬期だけ」小学生の冬期練成ゼミを使う特例 ──
@@ -3709,6 +3733,79 @@ function TextbookModal({si,students,textbookOverrides,onSave,onClose}){
   );
 }
 
+// ── v164: 小学生の冬期練成ゼミの「やる順・単元の絞り込み」（教室長画面）──
+//   中学生の冬期カルテと同じ考え方で、単元を外したり並べ替えたりできるようにする。
+//   プレテストの結果を見て「この単元はもうできる」を外し、残りを模試に向けて順に進める運用のため。
+//   保存先は winterAdj[教科] の order / drop。◯△✗（winterProgress）には触らないので、
+//   外した単元に付いている記録も消えない（戻せばそのまま出る）。
+function ShoAdjList({sName,grade,subj,adjAll,plan,onSave}){
+  const d=WK.shoDef(grade,subj,adjAll);
+  if(!d) return null;
+  const sp=WK.shoPlan(grade,subj,adjAll);
+  const rows=sp.rows, outs=sp.outs;
+  const cur=(adjAll||{})[subj]||{};
+  const dropL=Array.isArray(cur.drop)?cur.drop:[];
+  const mp=WK.shoPlanOn(grade,subj,adjAll,plan||[]);
+  const touched=outs.length>0||Array.isArray(cur.order);
+  const ZBG={'①最優先':'#fee2e2','②基礎固め':'#ffedd5','③維持・発展':'#f3f4f6'};
+  const ZCOL={'①最優先':'#b91c1c','②基礎固め':'#c2410c','③維持・発展':'#6b7280'};
+  return(
+    <div style={{background:'white',borderRadius:'8px',padding:'8px 10px',marginTop:'6px',border:'1px solid #bae6fd'}}>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:'6px',marginBottom:'4px'}}>
+        <span style={{fontWeight:'bold',fontSize:'13px',color:'#075985'}}>{subj}
+          <span style={{fontSize:'11px',fontWeight:'normal',marginLeft:'4px'}}>（{d.text}）</span>
+          <span style={{fontSize:'11px',fontWeight:'normal',color:'#4b5563',marginLeft:'6px'}}>やる <b>{rows.length}</b>単元／全 {sp.all.length}単元</span>
+        </span>
+        <button disabled={!touched}
+          onClick={()=>{if(window.confirm(`${subj}のやる順・外した単元をテキストの目次どおりに戻しますか？（付けた◯△✗は消えません）`))onSave(sName,subj,{order:null,drop:null});}}
+          style={{fontSize:'11px',padding:'3px 8px',border:'1px solid #6b7280',background:'white',borderRadius:'4px',cursor:touched?'pointer':'default',opacity:touched?1:.4}}>目次の順に戻す</button>
+      </div>
+      {rows.map((r,i)=>{
+        const pl=mp.byNo[r.no-1]||null;
+        return(
+          <div key={r.id} style={{display:'grid',gridTemplateColumns:'26px 1fr 40px 34px',gap:'6px',alignItems:'center',padding:'3px 0',borderBottom:'1px solid #f3f4f6'}}>
+            <span style={{fontWeight:'bold',textAlign:'center',fontSize:'12px'}}>{i+1}</span>
+            <span style={{fontSize:'12px'}}>
+              <span style={{fontSize:'10px',color:'#9ca3af',marginRight:'4px'}}>{r.no}</span>
+              {r.page!=null&&<span style={{fontSize:'10px',color:'#075985',background:'#f0f9ff',border:'1px solid #bae6fd',borderRadius:'4px',padding:'0 5px',marginRight:'4px'}}>P.{r.page}</span>}
+              {r.name}
+              {pl&&<span style={{background:'#c2410c',color:'white',fontSize:'9.5px',fontWeight:'bold',borderRadius:'4px',padding:'0 5px',marginLeft:'5px'}}>優先{pl.n}</span>}
+              {pl&&pl.z&&<span style={{background:ZBG[pl.z]||'#f3f4f6',color:ZCOL[pl.z]||'#6b7280',fontSize:'9.5px',fontWeight:'bold',borderRadius:'4px',padding:'0 5px',marginLeft:'4px'}}>{pl.z}</span>}
+              {pl&&pl.w&&<span style={{fontSize:'10px',color:'#9ca3af',marginLeft:'5px'}}>🎯 {pl.w}</span>}
+            </span>
+            <span style={{display:'flex',gap:'2px'}}>
+              <button disabled={i===0} onClick={()=>{const ids=rows.map(x=>x.id);[ids[i-1],ids[i]]=[ids[i],ids[i-1]];onSave(sName,subj,{order:ids});}}
+                style={{fontSize:'11px',width:'19px',padding:'2px 0',border:'1px solid #6b7280',background:'white',borderRadius:'3px',cursor:i===0?'default':'pointer',opacity:i===0?.3:1}}>↑</button>
+              <button disabled={i===rows.length-1} onClick={()=>{const ids=rows.map(x=>x.id);[ids[i+1],ids[i]]=[ids[i],ids[i+1]];onSave(sName,subj,{order:ids});}}
+                style={{fontSize:'11px',width:'19px',padding:'2px 0',border:'1px solid #6b7280',background:'white',borderRadius:'3px',cursor:i===rows.length-1?'default':'pointer',opacity:i===rows.length-1?.3:1}}>↓</button>
+            </span>
+            <button onClick={()=>onSave(sName,subj,{drop:[...new Set([...dropL,r.id])],order:rows.filter(x=>x.id!==r.id).map(x=>x.id)})}
+              title="この単元を冬期から外す（◯△✗の記録は消えません）"
+              style={{fontSize:'10px',padding:'2px 0',border:'1px solid #d1d5db',background:'white',color:'#6b7280',borderRadius:'3px',cursor:'pointer'}}>外す</button>
+          </div>
+        );
+      })}
+      {rows.length===0&&<p style={{fontSize:'11px',color:'#b91c1c',padding:'4px 0'}}>やる単元が1つもありません（全部外しています）。</p>}
+      {outs.length>0&&(
+        <div style={{marginTop:'6px',paddingTop:'6px',borderTop:'1px dashed #d1d5db'}}>
+          <span style={{fontSize:'10.5px',color:'#6b7280'}}>対象外の単元（＋で冬期に戻す）：</span>
+          <div style={{display:'flex',flexWrap:'wrap',gap:'4px',marginTop:'4px'}}>
+            {outs.map(r=>(
+              <button key={r.id} onClick={()=>onSave(sName,subj,{drop:dropL.filter(x=>x!==r.id)})}
+                title="冬期に戻す" style={{fontSize:'11px',padding:'2px 8px',border:'1px solid #bae6fd',background:'#f0f9ff',color:'#075985',borderRadius:'10px',cursor:'pointer'}}>
+                ＋ <span style={{color:'#9ca3af'}}>{r.no}.</span> {r.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <p style={{fontSize:'10px',color:'#9ca3af',marginTop:'5px'}}>
+        ※ 押すとすぐ保存され、全員の端末に反映されます。外した単元に付いている◯△✗は消えません（＋で戻せばそのまま出ます）。番号の左の小さい数字はテキストの目次番号です。
+      </p>
+    </div>
+  );
+}
+
 function StudentSidebar({students,activeStudent,setActiveStudent,getSummary,deleteStudent,showAdd,setShowAdd,newName,setNewName,addStudent,textbookOverrides,setShowTextbookModal,getTestAlert,activeTestRound}){
   const gradeMap={};
   students.forEach((s,i)=>{const g=extractGrade(s);if(!gradeMap[g])gradeMap[g]=[];gradeMap[g].push({name:s,idx:i});});
@@ -4520,22 +4617,26 @@ function winterStatsOf(fullName,W,P,master,adjMap,hensachiMap,tbOvByName,extraMa
     Object.keys(byS).forEach(s=>{if(order.indexOf(s)<0)order.push(s);});
     const planRow=p=>({key:`${p.s}|${p.n}`,name:p.t||'',level:'',koma:0,zone:p.z||'',plan:true});
     order.forEach(s=>{
-      const units=[],tk=[]; let text='';
+      const units=[],outs=[],tk=[]; let text='';
       const rest=(byS[s]||[]).slice().sort((x,y)=>(x.n||0)-(y.n||0));
       if(shoSubj.indexOf(s)>=0){
         const mp=WK.shoPlanOn(grade,s,adjAllS,plan);
         text=(WK.shoDef(grade,s,adjAllS)||{}).text||'';
-        WK.shoRows(grade,s,adjAllS).forEach((r,i)=>{
-          const p=mp.byNo[i]||null;
+        // v164: 教室長が外した単元は outs（対象外）へ、残りは教室長の並び順で
+        const sp=WK.shoPlan(grade,s,adjAllS);
+        sp.rows.forEach(r=>{
+          const p=mp.byNo[r.no-1]||null;
           units.push({key:r.id,name:r.name,level:'',koma:(p&&p.k)?(+p.k||0):0,page:r.page,zone:p?(p.z||''):''});
           if(p&&p.z==='①最優先')tk.push(r.id);
         });
+        sp.outs.forEach(r=>{outs.push({key:r.id,name:r.name,level:'',koma:0,page:r.page});});
+        outN+=sp.outs.length;
         rest.forEach(p=>{if(mp.used.has(p))return;units.push(planRow(p));if(p.z==='①最優先')tk.push(`${p.s}|${p.n}`);});
       }else{
         rest.forEach(p=>{units.push(planRow(p));if(p.z==='①最優先')tk.push(`${p.s}|${p.n}`);});
       }
-      if(units.length===0)return;
-      subjects.push({subj:s,units,outs:[],text,need:null,topKeys:tk,frame:null,reg:null,sho:shoSubj.indexOf(s)>=0});
+      if(units.length===0&&outs.length===0)return;
+      subjects.push({subj:s,units,outs,text,need:null,topKeys:tk,frame:null,reg:null,sho:shoSubj.indexOf(s)>=0});
     });
   }
   // v163: 中学生が「冬期だけ」小学生の冬期練成ゼミを使う特例。教室長が本を選んだ教科だけ出す。
@@ -4545,9 +4646,12 @@ function winterStatsOf(fullName,W,P,master,adjMap,hensachiMap,tbOvByName,extraMa
     WK.shoSubjectsOf(grade,(tbOvByName||{})[n],adjAllC,prog,[]).forEach(sb=>{
       if(subjects.some(x=>x.subj===sb)) return;
       const d=WK.shoDef(grade,sb,adjAllC); if(!d) return;
+      const spC=WK.shoPlan(grade,sb,adjAllC); // v164: 教室長の並び順と「外す」を反映
+      outN+=spC.outs.length;
       subjects.push({subj:sb,
-        units:WK.shoRows(grade,sb,adjAllC).map(r=>({key:r.id,name:r.name,level:'',koma:0,page:r.page,zone:''})),
-        outs:[],text:d.text,need:null,topKeys:[],frame:null,reg:null,sho:true});
+        units:spC.rows.map(r=>({key:r.id,name:r.name,level:'',koma:0,page:r.page,zone:''})),
+        outs:spC.outs.map(r=>({key:r.id,name:r.name,level:'',koma:0,page:r.page})),
+        text:d.text,need:null,topKeys:[],frame:null,reg:null,sho:true});
     });
   }
   // v154: 個別カリキュラム（追加教科）は、テキストの目次の順にそのまま並べる。
@@ -6847,7 +6951,8 @@ function DirectorSetting({jhWinter,jhWinterProg,jhWinterMaster,jhWinterAdj,jhWin
                           const cur=WK.shoBookOf(adjAllC,subj);
                           const d=cur?WK.SHO_RENZEMI[`${cur}|${subj}`]:null;
                           return(
-                            <div key={'chusho_'+subj} style={{display:'flex',alignItems:'center',gap:'8px',flexWrap:'wrap',background:'white',border:'1px solid #ddd6fe',borderRadius:'6px',padding:'6px 10px'}}>
+                            <React.Fragment key={'chusho_'+subj}>
+                            <div style={{display:'flex',alignItems:'center',gap:'8px',flexWrap:'wrap',background:'white',border:'1px solid #ddd6fe',borderRadius:'6px',padding:'6px 10px'}}>
                               <span style={{fontSize:'12px',fontWeight:'bold',color:'#5b21b6',minWidth:'38px'}}>{subj}</span>
                               <select value={cur||''} onChange={e=>{const v=e.target.value;jhSaveWinterAdj(sNameC,subj,{book:v===''?null:v});}}
                                 style={{fontSize:'12px',padding:'3px 6px',border:'1px solid #9ca3af',borderRadius:'4px'}}>
@@ -6860,6 +6965,9 @@ function DirectorSetting({jhWinter,jhWinterProg,jhWinterMaster,jhWinterAdj,jhWin
                                 {d?`${d.text}・全${d.units.length}単元`:'（この教科は使いません）'}
                               </span>
                             </div>
+                            {/* v164: 本を選んだ教科は、やる順・単元の絞り込みもできる */}
+                            {cur&&<ShoAdjList sName={sNameC} grade={activeGrade} subj={subj} adjAll={adjAllC} plan={[]} onSave={jhSaveWinterAdj}/>}
+                            </React.Fragment>
                           );
                         })}
                       </div>
@@ -6922,15 +7030,19 @@ function DirectorSetting({jhWinter,jhWinterProg,jhWinterMaster,jhWinterAdj,jhWin
                             const opts=WK.shoBookOptions(subj);
                             const d=WK.shoDef(shoGD,subj,adjAll);
                             return(
-                              <div key={subj} style={{display:'flex',alignItems:'center',gap:'8px',flexWrap:'wrap',background:'white',border:'1px solid #bae6fd',borderRadius:'6px',padding:'6px 10px'}}>
-                                <span style={{fontSize:'12px',fontWeight:'bold',color:'#075985',minWidth:'38px'}}>{subj}</span>
-                                <select value={cur||''} onChange={e=>{const v=e.target.value;jhSaveWinterAdj(sName,subj,{book:v===''?null:v});}}
-                                  style={{fontSize:'12px',padding:'3px 6px',border:'1px solid #9ca3af',borderRadius:'4px'}}>
-                                  <option value="">学年どおり{def?`（${def}）`:'（この学年の本はありません）'}</option>
-                                  {opts.map(o=><option key={o} value={o}>{o}</option>)}
-                                </select>
-                                <span style={{fontSize:'11px',color:'#4b5563'}}>{d?`${d.text}・全${d.units.length}単元`:'使える本がありません'}</span>
-                                {cur&&<span style={{fontSize:'9px',background:'#c2410c',color:'white',borderRadius:'8px',padding:'1px 8px',fontWeight:'bold'}}>手動</span>}
+                              <div key={subj}>
+                                <div style={{display:'flex',alignItems:'center',gap:'8px',flexWrap:'wrap',background:'white',border:'1px solid #bae6fd',borderRadius:'6px',padding:'6px 10px'}}>
+                                  <span style={{fontSize:'12px',fontWeight:'bold',color:'#075985',minWidth:'38px'}}>{subj}</span>
+                                  <select value={cur||''} onChange={e=>{const v=e.target.value;jhSaveWinterAdj(sName,subj,{book:v===''?null:v});}}
+                                    style={{fontSize:'12px',padding:'3px 6px',border:'1px solid #9ca3af',borderRadius:'4px'}}>
+                                    <option value="">学年どおり{def?`（${def}）`:'（この学年の本はありません）'}</option>
+                                    {opts.map(o=><option key={o} value={o}>{o}</option>)}
+                                  </select>
+                                  <span style={{fontSize:'11px',color:'#4b5563'}}>{d?`${d.text}・全${d.units.length}単元`:'使える本がありません'}</span>
+                                  {cur&&<span style={{fontSize:'9px',background:'#c2410c',color:'white',borderRadius:'8px',padding:'1px 8px',fontWeight:'bold'}}>手動</span>}
+                                </div>
+                                {/* v164: やる順・単元の絞り込み（中学生の冬期カルテと同じ操作） */}
+                                <ShoAdjList sName={sName} grade={shoGD} subj={subj} adjAll={adjAll} plan={planD} onSave={jhSaveWinterAdj}/>
                               </div>
                             );
                           })}
@@ -11093,22 +11205,25 @@ function App(){
                         県模試から作った冬期プランで選ばれた単元には「優先◯」「①最優先」「根拠」を重ねて出す。 */}
                     {shoSubj.length>0&&shoSubj.map(subj=>{
                       const d=WK.shoDef(activeGrade,subj,adjAllS);
-                      const srows=WK.shoRows(activeGrade,subj,adjAllS);
+                      // v164: 教室長が決めたやる順・外した単元を反映する
+                      const sp=WK.shoPlan(activeGrade,subj,adjAllS);
+                      const srows=sp.rows, souts=sp.outs;
                       const mp=shoMap[subj];
                       const sdone=srows.filter(r=>(prog[r.id]||{}).status==='◯').length;
-                      const selN=Object.keys(mp.byNo).length;
+                      const selN=srows.filter(r=>mp.byNo[r.no-1]).length;
+                      const adjusted=souts.length>0||Array.isArray((adjAllS[subj]||{}).order);
                       return(
                         <div key={'sho_'+subj} style={{marginBottom:'16px'}}>
                           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'6px',flexWrap:'wrap',gap:'6px'}}>
                             <p style={{fontWeight:'bold',fontSize:'15px',color:'#075985'}}>📗 {subj}
                               <span style={{fontSize:'12px',fontWeight:'normal',color:'#075985',marginLeft:'6px'}}>（{d.text}）</span>
                             </p>
-                            <span style={{fontSize:'12px',background:'#0369a1',color:'white',padding:'2px 10px',borderRadius:'10px',fontWeight:'bold'}}>完了 {sdone}/{srows.length}</span>
+                            <span style={{fontSize:'12px',background:'#0369a1',color:'white',padding:'2px 10px',borderRadius:'10px',fontWeight:'bold'}}>完了 {sdone}/{srows.length}{souts.length>0&&<span style={{fontWeight:'normal',marginLeft:'4px'}}>（全{sp.all.length}中）</span>}</span>
                           </div>
-                          <p style={{fontSize:'11px',color:'#0c4a6e',marginBottom:'6px'}}>テキストの目次の順に、上から進めます（P.はテキストのページです）。{selN>0?<>オレンジの<b>「優先◯」</b>が付いた{selN}単元は、<b>県模試の弱点から選ばれた、この生徒に特に必要な単元</b>です。</>:'県模試からの単元選びはまだありません。'}終わったら◯△✗を押してください。</p>
+                          <p style={{fontSize:'11px',color:'#0c4a6e',marginBottom:'6px'}}>{adjusted?<><b>教室長が決めたやる順</b>で、上から進めます（番号はテキストの目次番号、P.はページです）。</>:'テキストの目次の順に、上から進めます（P.はテキストのページです）。'}{selN>0?<>オレンジの<b>「優先◯」</b>が付いた{selN}単元は、<b>県模試の弱点から選ばれた、この生徒に特に必要な単元</b>です。</>:''}終わったら◯△✗を押してください。</p>
                           <div style={{background:'white',border:'1px solid #bae6fd',borderRadius:'10px',overflow:'hidden'}}>
                             {srows.map((r,i)=>{
-                              const p=mp.byNo[i]||null;
+                              const p=mp.byNo[r.no-1]||null;
                               const st=(prog[r.id]||{status:'未'}).status;
                               const rec=prog[r.id]||{};
                               return(
@@ -11145,6 +11260,15 @@ function App(){
                               );
                             })}
                           </div>
+                          {/* v164: 教室長が冬期から外した単元。やらない目印として名前だけ出す（◯△✗は押せない） */}
+                          {souts.length>0&&(
+                            <div style={{marginTop:'6px',padding:'6px 10px',background:'#f9fafb',border:'1px dashed #d1d5db',borderRadius:'8px'}}>
+                              <span style={{fontSize:'10.5px',color:'#6b7280'}}>この冬期はやらない単元（教室長が外しました）：</span>
+                              <span style={{fontSize:'11px',color:'#9ca3af',textDecoration:'line-through',marginLeft:'4px'}}>
+                                {souts.map(r=>`${r.no}. ${r.name}`).join('／')}
+                              </span>
+                            </div>
+                          )}
                         </div>
                       );
                     })}
